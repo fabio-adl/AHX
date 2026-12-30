@@ -32,8 +32,7 @@ const section=(title,content,action='')=>`<section class="section wrap"><div cla
 const shell=s=>`<div class="wrap body">${s}</div>`;
 const crumb=(route,label)=>link(route,label,'left','crumb');
 const relatedCollections = id=>order.filter(k=>collections[k].refs.includes(id));
-const storyCovers={lead:'review',debate:'portrait',dig:'pottery',record:'index',books:'java'};
-const navGroups={stories:['Stories','book'],people:['People','person'],places:['Places','place'],topics:['Topics','topic'],sources:['Sources','doc'],compare:['Compare accounts','compare']};
+const navGroups={paths:['Reading paths','book'],press:['Diary & press','compare'],stories:['Stories','book'],people:['People','person'],places:['Places','place'],topics:['Topics','topic'],sources:['Sources','doc'],compare:['Compare accounts','compare']};
 const dirs={people,places,topics:trails};
 let slide=0, remembered=false;
 const saved=new Set();
@@ -48,7 +47,7 @@ function saveButton(route,label,showText=false) {
   return `<button class="save ${showText?'named':''}" data-save="${route}" data-name="${esc(label)}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save'} ${esc(label)}" title="${on?'Remove from saved':'Save for later'}">${icon('save',19)}${showText?`<span>${on?'Saved':'Save'}</span>`:''}</button>`;
 }
 function header(page) {
-  const active=({collection:'collections',story:'stories',source:'sources',person:'people',place:'places',topic:'topics'})[page]||page;
+  const active=({path:'paths',collection:'collections',story:'stories',source:'sources',person:'people',place:'places',topic:'topics'})[page]||page;
   const tab=(path,text)=>`<a href="#${path}" ${active===path?'aria-current="page"':''}>${text}</a>`;
   $('#nav').innerHTML=tab('home','Home')+tab('collections','Collections')+`<div class="explore">
   <button data-menu="options" aria-controls="options" aria-expanded="false" class="${navGroups[active]?'current':''}">Explore ${icon('down',15)}</button>
@@ -84,12 +83,12 @@ function card(id) {
 }
 function storyCard(id){
   const s=stories[id];
-  return `<article class="card"><a href="#story/${id}"><div class="pic">${photo(storyCovers[id])}</div><div class="meta">${s.tag}<i></i>${s.year}</div><h3>${s.title}</h3><p>${s.desc}</p></a>${saveButton('story/'+id,s.title)}</article>`;
+  return `<article class="card"><a href="#story/${id}"><div class="pic">${photo(s.img)}</div><div class="meta">${s.tag}<i></i>${s.year}</div><h3>${s.title}</h3><p>${s.desc}</p></a>${saveButton('story/'+id,s.title)}</article>`;
 }
 function home(){
   return `<section id="featured" class="hero" aria-label="Featured collections">${hero()}</section>`+
     section('Explore collections',grid(order.slice(1,5),card),link('collections','View all collections','grid'))+
-    `<div class="paper">${section('Stories from the diaries',grid(['lead','books','dig'],storyCard,'three'),link('stories','All stories','book'))}</div>`+
+    `<div class="paper">${section('Explore Horn’s life',grid(['mission','expeditions','faith'],pathCard,'three'),link('paths','All reading paths','book'))}</div>`+
     section('Explore by',`<div class="gateways">${['people','places','topics','timeline'].map(k=>link(k,...(navGroups[k]||['Timeline','calendar']),'gateway')).join('')}</div>`);
 }
 function collectionIndex(){
@@ -102,37 +101,137 @@ function line(path,title,desc,ic='doc',pic=''){
 }
 const sourceLine=k=>line('source/'+k,records[k].title,records[k].type+' · '+records[k].date,records[k].quote?'book':'doc',k);
 const collectionLine=k=>line('collection/'+k,collections[k].title,'Collection · '+collections[k].dates,'grid',collections[k].cover);
-const storyLine=k=>line('story/'+k,stories[k].title,'Story · '+stories[k].year,'book',storyCovers[k]);
+const storyLine=k=>line('story/'+k,stories[k].title,'Story · '+stories[k].year,'book',stories[k].img);
 const list=ids=>`<div class="list">${ids.map(sourceLine).join('')}</div>`;
 const group=(title,rows)=>rows?`<div class="group"><h3>${title}</h3>${rows}</div>`:'';
+function shortGroup(title,ids,render,limit=4){
+  const shown=ids.slice(0,limit).map(render).join('');
+  const rest=ids.slice(limit);
+  return group(title,shown+(rest.length?`<details><summary>Show ${rest.length} more</summary>${rest.map(render).join('')}</details>`:''));
+}
 const diaries=['freedom','forum','dean','origins','letters','journal'];
 const diaryList=()=>diaries.map(k=>`<a href="#source/${k}" class="excerpt">${tag(records[k].date)}<h3>${records[k].title}</h3><blockquote>“${records[k].quote}”</blockquote></a>`).join('');
 function collection(id,tab){
   const c=collections[id],path='collection/'+id;
-  const tabs={overview:'Overview',...(c.pilot?{stories:'Stories',diaries:'Diary excerpts',compare:'Compare accounts'}:{}),sources:'Sources'};
+  const tabs={overview:'Overview',...(c.pilot?{paths:'Reading paths',stories:'Stories',diaries:'Diary excerpts',press:'Diary & press',compare:'Compare accounts'}:{}),sources:'Sources'};
   if(!Object.hasOwn(tabs,tab))tab='overview';
-  const menu=`<div class="tabs">${keys(tabs).map(k=>`<a href="#${path}/${k}" ${tab===k?'aria-current="page"':''}>${tabs[k]}</a>`).join('')}</div>`;
+  const menu=`<div class="tabs">${keys(tabs).map(k=>`<a href="#${c.pilot&&['paths','press','stories'].includes(k)?k:path+'/'+k}" ${tab===k?'aria-current="page"':''}>${tabs[k]}</a>`).join('')}</div>`;
   const feature=`<div class="collectionTop"><div>${tag((c.pilot?'Pilot collection':'Collection preview')+' · '+c.dates)}<h1>${c.title}</h1><p>${c.intro}</p><div class="actions">
-    ${c.pilot?bigLink('story/lead','Read the first story','book'):bigLink('source/'+c.refs[0],'Examine the image','zoom')}${saveButton(path,c.title,true)}
+    ${c.pilot?bigLink('paths','Choose a reading path','book'):bigLink('source/'+c.refs[0],'Examine the image','zoom')}${saveButton(path,c.title,true)}
     </div></div><a class="pic" href="#source/${c.cover}">${photo(c.cover,true)}<span class="credit">${icon('info')}</span></a></div>`;
   let body;
   if(tab==='overview') body=`<div class="reading"><article><h2>${c.question}</h2>${c.paragraphs.map(p=>`<p>${p}</p>`).join('')}
     ${c.pilot?`<blockquote>“${records.dean.quote}”<cite>January 28, 1973</cite></blockquote>${bigLink(path+'/compare','Compare the accounts','compare')}`:`<div class="prompt">${tag('Look closer')}<p>${c.prompt}</p>${link('source/'+c.refs[1],'Read the source note','doc')}</div>`}
-    </article><aside>${group(c.pilot?'Selected sources':'Sources for this reading',(c.pilot?['dean','review','journal','voice']:c.refs).map(sourceLine).join(''))}</aside></div>`;
+    </article><aside>${c.pilot?group('Explore the pilot',pathLine('mission')+pairLine('message')+storyLine('lead')):''}${group(c.pilot?'Selected sources':'Sources for this reading',(c.pilot?['dean','review','journal','voice']:c.refs).map(sourceLine).join(''))}</aside></div>`;
+  if(tab==='paths')body=grid(keys(readingPaths),pathCard,'three');
+  if(tab==='press')body=pairShelf();
   if(tab==='stories')body=grid(c.reads,storyCard,'three');
   if(tab==='diaries')body=`<p>Six brief selections quoted or reproduced in Lawrence Geraty’s 1999 essay. Brackets mark omissions.</p>${diaryList()}`;
-  if(tab==='sources')body=list(c.refs);
+  if(tab==='sources')body=c.pilot?sourceFinder(true):list(c.refs);
   if(tab==='compare')body=comparison();
   return shell(crumb('collections','All collections')+feature+menu+body)+`<div class="paper">${section('Related collections',grid(c.related,card,'three'))}</div>`;
 }
-function article(id) {
-  const s=stories[id],seq=collections.horn.reads,next=seq[seq.indexOf(id)+1];
-  return shell(crumb('collection/horn/stories',collections.horn.title)+
-  `<div class="reading story"><article>${lead(s.title,s.desc,s.tag+' · '+s.year)}
-  <div class="actions">${saveButton('story/'+id,s.title,true)}${id==='lead'?link('compare','Compare the accounts','compare'):''}</div>
-  ${s.body.map(p=>p.startsWith('@')?`<h2>${p.slice(1)}</h2>`:p.startsWith('!')?`<blockquote>“${records[p.slice(1)].quote}”<cite>${link('source/'+p.slice(1),records[p.slice(1)].date,'book')}</cite></blockquote>`:`<p>${p}</p>`).join('')}
-  ${bigLink(next?'story/'+next:'stories',next?'Next story · '+stories[next].title:'All stories','book')}
-  </article><aside>${group('Sources for this story',s.refs.map(sourceLine).join(''))}${group('People & institutions',s.people.map(k=>directoryLine('people',k)).join(''))}</aside></div>`);
+const exhibition='https://horn-life-in-context-car.bigwallaby128.chatgpt.site/';
+const pathLine=k=>line('path/'+k,readingPaths[k].title,'Reading path · '+readingPaths[k].steps.length+' stories','book',readingPaths[k].cover);
+const compareRoute=k=>k==='dean'?'compare':'compare/'+k;
+const pairLine=k=>line(compareRoute(k),pairings[k].title,pairings[k].topic+' · '+records[k].date,'compare',pairings[k].papers[0]);
+const pairLinks=id=>keys(pairings).filter(k=>id===k||pairings[k].papers.includes(id)).map(pairLine).join('');
+const external=(url,label)=>`<a class="link" href="${esc(url)}" target="_blank" rel="noreferrer">${icon('doc',17)}${label} ↗</a>`;
+const researchLink=id=>records[id].research?external(exhibition+'#source/'+records[id].research,'View the detail in A Life in Context'):'';
+const issueLink=id=>records[id].issue?external(records[id].issue,'Open issue in ADL'):'';
+function pathCard(k){
+  const p=readingPaths[k];
+  return `<article class="card"><a href="#path/${k}"><div class="pic">${photo(p.cover)}</div>
+    <div class="meta">Reading path<i></i>${p.steps.length} stories</div><h3>${p.title}</h3><p>${p.desc}</p></a>${saveButton('path/'+k,p.title)}</article>`;
+}
+function pathsPage(){
+  return shell(crumb('collection/horn','The Diaries of Siegfried Horn')+
+    lead('Reading paths','Choose a thread in Horn’s life. Each path takes you through a short sequence of illustrated stories and their sources.','Siegfried H. Horn')+
+    grid(keys(readingPaths),pathCard,'three'));
+}
+function readingPath(k){
+  const p=readingPaths[k];
+  return shell(crumb('paths','All reading paths')+`<div class="collectionTop"><div>${lead(p.title,p.desc,'Reading path · '+p.steps.length+' stories')}
+    <div class="actions">${bigLink('story/'+p.steps[0]+'/'+k,'Start reading','book')}${saveButton('path/'+k,p.title,true)}</div>
+    </div><a class="pic" href="#source/${p.cover}">${photo(p.cover,true)}<span class="credit">${icon('info')}</span></a></div>
+    <div class="pathIndex">${p.steps.map((id,i)=>line('story/'+id+'/'+k,stories[id].title,'Story '+(i+1)+' · '+stories[id].year,'book',stories[id].img)).join('')}</div>`);
+}
+function storyFigure(key){
+  if(key==='strata,levels')return `<div class="evidence">${tag('Field VII · Shechem')}${pairLine('strata')}${sourceLine('levels')}
+    ${external(exhibition+'#story/squares','Explore the six plans in A Life in Context')}</div>`;
+  if(key==='compare')return `<div class="evidence">${pairLine('dean')}</div>`;
+  if(key==='dates'||key==='buckets'){
+    const dates=key==='dates';
+    const values=dates?[['3 Chislev','Jewish calendar · Year 8 of Darius'],['12 Thoth','Egyptian calendar · Year 9 of Darius']]:
+      [['About 1,000','Buckets collected in seven weeks'],['68','Of those buckets, the fill of one cistern']];
+    return `<figure class="evidence"><div class="duo">${values.map(([v,l])=>`<div><strong>${v}</strong>${l}</div>`).join('')}</div>
+      <figcaption>${dates?link('source/papyri','One legal act in 416 BCE, as dated by Horn · Ministry, p. 27','doc'):link('source/report','Horn’s first-season report, p. 6','doc')}</figcaption></figure>`;
+  }
+  if(key==='miles')return `<figure class="evidence">${tag('Miles traveled · 15 years ending in 1983')}
+    ${[['Air',590000],['Road',232700],['Rail',47700],['Sea',22100]].map(([m,n])=>`<div class="mile"><span>${m}</span><span><i style="width:${n/5900}%"></i></span>${n.toLocaleString('en-US')}</div>`).join('')}
+    <figcaption>${link('source/bio','Horn’s totals, reported by Geraty','doc')}</figcaption></figure>`;
+  const ids=key.split(',');
+  if(ids.length===2&&pairings[ids[0]]?.papers.includes(ids[1])){
+    return `<div class="evidence">${tag('Diary &amp; press')}${pairLine(ids[0])}</div>`;
+  }
+  return `<div class="evidence">${ids.map(sourceLine).join('')}</div>`;
+}
+function storyParagraph(p){
+  if(p.startsWith('@'))return `<h2>${p.slice(1)}</h2>`;
+  if(p.startsWith('~'))return storyFigure(p.slice(1));
+  if(p.startsWith('!')){
+    const k=p.slice(1);
+    return `<blockquote>“${records[k].quote}”<cite>${link('source/'+k,records[k].date,'book')}</cite></blockquote>`;
+  }
+  return `<p>${p}</p>`;
+}
+function article(id,path) {
+  const s=stories[id],p=Object.hasOwn(readingPaths,path)&&readingPaths[path].steps.includes(id)?readingPaths[path]:null;
+  const seq=p?p.steps:collections.horn.reads,i=seq.indexOf(id),next=seq[i+1];
+  const pathsForStory=keys(readingPaths).filter(k=>readingPaths[k].steps.includes(id));
+  const comparisons=keys(pairings).filter(k=>pairings[k].story===id);
+  return shell((p?crumb('path/'+path,p.title+' · Story '+(i+1)+' of '+seq.length):crumb('stories','All stories'))+
+    `<div class="reading story"><article>${lead(s.title,s.desc,s.tag+' · '+s.year)}
+    <div class="actions">${saveButton('story/'+id,s.title,true)}${id==='lead'?link('compare','Compare the accounts','compare'):''}</div>
+    ${s.body.map(storyParagraph).join('')}
+    <div class="continue">${next?bigLink('story/'+next+(p?'/'+path:''),'Next story · '+stories[next].title,'book'):bigLink(p?'paths':'stories',p?'Explore another path':'All stories','book')}
+    ${p&&i?link('story/'+seq[i-1]+'/'+path,'Previous story','left'):''}</div>
+    </article><aside>${zoomPic(s.img)}${link('source/'+s.img,'Image & credit','info')}
+    ${group('Reading paths',pathsForStory.map(pathLine).join(''))}
+    ${shortGroup('Diary &amp; press',comparisons,pairLine,3)}
+    ${shortGroup('Sources for this story',s.refs,sourceLine,5)}${shortGroup('People & institutions',s.people,k=>directoryLine('people',k))}</aside></div>`);
+}
+
+function pairShelf(topic){
+  const ids=keys(pairings);
+  const topics=['All',...new Set(ids.map(k=>pairings[k].topic))];
+  const filter=topics.find(t=>t.toLowerCase().replaceAll(' ','-')===topic)||'All';
+  const showing=ids.filter(k=>filter==='All'||pairings[k].topic===filter);
+  return `<div class="filterbar">${topics.map(t=>`<a class="chip" href="#press/${t.toLowerCase().replaceAll(' ','-')}" ${filter===t?'aria-current="page"':''}>${t}</a>`).join('')}</div>
+    <p class="count">${showing.length} ${showing.length===1?'comparison':'comparisons'}</p>${grid(showing,pairLine,'two directory')}`;
+}
+function pressPage(topic){
+  return shell(crumb('collection/horn','The Diaries of Siegfried Horn')+
+    lead('Diary &amp; press','What changed when a private experience became news? Compare notes on Horn’s diaries with reports in Adventist periodicals. Dates on clippings refer to publication.','Siegfried H. Horn')+pairShelf(topic));
+}
+function paperCard(id){
+  const s=records[id];
+  return `<section class="docCard">${tag('Church press · '+s.date)}<h2>${s.title}</h2>
+    ${s.image?zoomPic(id):''}<p>${s.context}</p><small>${s.credit}</small>
+    <div class="actions">${issueLink(id)}${link('source/'+id,'Source note','info')}</div></section>`;
+}
+function compareEntry(id){
+  const r=pairings[id],s=records[id],related=r.related;
+  return shell(crumb('press','Diary & press')+lead(r.title,r.intro,r.topic+' · '+r.kind)+
+    `<div class="pairLayout"><section class="docCard diaryNote">
+      ${tag('Diary · '+s.date)}<h2>${s.title}</h2>${s.quote?`<blockquote>“${s.quote}”</blockquote>`:''}
+      <h3>Reading note</h3><p>${s.context}</p><small>${s.credit}</small>
+      <div class="actions">${link('source/'+id,'Diary reference','book')}${researchLink(id)}</div></section>
+      ${paperCard(r.papers[0])}</div>
+    <div class="reading together"><article>${tag('Reading the accounts together')}<p>${r.reading}</p>
+      <div class="actions">${saveButton(compareRoute(id),r.title,true)}${link('story/'+r.story,'Read the story','book')}</div>
+      </article><aside>${group(r.papers.length>2?'Other accounts':'Another account',r.papers.slice(1).map(sourceLine).join(''))}
+      ${group('Keep exploring',(pairings[related]?pairLine(related):sourceLine(related))+storyLine(r.story))}</aside></div>`);
 }
 function comparison(){
   const pairs=[
@@ -141,8 +240,8 @@ function comparison(){
     ['lake','In the regional paper','Readers learned when Horn would start, how many expeditions he had joined and what the outgoing dean would be free to do.']
   ];
   return `<div class="comparison"><h2>What did each reader learn?</h2><p>In January 1973, Andrews University chose a new seminary dean. Compare the accounts and see whose voice each preserves.</p>
-  <div class="grid three">${pairs.map(([k,title,text])=>`<div>${tag(records[k].date)}<h3>${title}</h3>${k==='dean'?`<blockquote>“${records.dean.quote}”</blockquote>`:k==='review'?zoomPic(k):`<div class="newspaper"><small>Lake Union Herald</small>Horn Appointed Dean of Seminary</div>`}<p>${text}</p>${link('source/'+k,'Source & context','doc')}</div>`).join('')}</div>
-  <div class="prompt">${tag('Follow the signature')}<h3>Who was W. J. Hackett?</h3><p>The initials beneath the February report also turn up in university records. The directory identifies Willis J. Hackett as chair of the Executive Board. That tells us who held office. How individual members voted remains a separate question.</p><div class="actions">${link('source/directory','Directory note','doc')}${link('story/lead','The reluctant dean','book')}</div></div></div>`;
+  <div class="grid three">${pairs.map(([k,title,text])=>`<div>${tag(records[k].date)}<h3>${title}</h3>${k==='dean'?`<blockquote>“${records.dean.quote}”</blockquote>`:zoomPic(k)}<p>${text}</p>${link('source/'+k,'Source & context','doc')}</div>`).join('')}</div>
+  <div class="prompt">${tag('Follow the signature')}<h3>Who was W. J. Hackett?</h3><p>The initials beneath the February report also turn up in university records. The directory identifies Willis J. Hackett as chair of the Executive Board. That tells us who held office. How individual members voted remains a separate question.</p><div class="actions">${link('source/directory','Directory note','doc')}${link('story/lead','The reluctant dean','book')}${link('press','More comparisons','compare')}${saveButton('compare','The reluctant dean',true)}</div></div></div>`;
 }
 
 const zoomPic=k=>`<button class="zoom" data-zoom="${k}" aria-label="Enlarge ${esc(records[k].title)}">${photo(k,true)}<span>${icon('zoom',18)} Enlarge</span></button>`;
@@ -154,23 +253,27 @@ function source(id){
     ${lead(s.title,'',s.type+' · '+s.date)}
     ${s.image?zoomPic(id):''}${s.quote?`<blockquote>“${s.quote}”<cite>Siegfried H. Horn · ${s.date}</cite></blockquote>`:''}
     <h2>Reading note</h2><p>${s.context}</p><div class="note">${tag('Source credit')}<p>${s.credit}${id==='java'?' <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">View license</a>':''}</p>
-    ${s.url?`<a class="link" href="${esc(s.url)}" target="_blank" rel="noreferrer">${icon('doc',17)}${s.url.endsWith('Spring_1999.pdf')?'Open Spectrum issue (PDF)':'Open public reference'}</a>`:''}</div>
+    <div class="outside">${issueLink(id)}${s.url?external(s.url,s.url.includes('Spring_1999.pdf')?'Open Spectrum issue (PDF)':s.url.includes('adventistdigitallibrary.org/adl-')?'Open issue in ADL':'Open public reference'):''}${researchLink(id)}</div></div>
     <div class="actions">${saveButton('source/'+id,s.title,true)}
-      ${['directory','dean','review','lake'].includes(id)?link('compare','Compare accounts','compare'):''}
+      ${id==='directory'?link('compare','Compare accounts','compare'):''}
       ${s.quote?link('collection/horn/diaries','All excerpts','book'):''}</div>
-    </article><aside>${group('Collections',relatedCollections(id).map(collectionLine).join(''))}${group('Stories',referred.map(storyLine).join(''))}${group('Topics',shared.map(k=>directoryLine('topics',k)).join(''))}</aside></div>`);
+    </article><aside>${group('Diary &amp; press',pairLinks(id))}${group('Collections',relatedCollections(id).map(collectionLine).join(''))}${shortGroup('Stories',referred,storyLine)}${group('Topics',shared.map(k=>directoryLine('topics',k)).join(''))}</aside></div>`);
 }
-function sourceIndex(){
-  return shell(lead('Source index','Browse selected historical materials and the scholarship behind the exhibitions. Each record includes a credit and a reading note.')+
-    `<div class="finder">${icon('search',22)}<input type="search" id="query" placeholder="Search titles, excerpts or credits" aria-label="Search sources"></div>
-    <div class="filterbar">${['All',...new Set(keys(records).map(k=>records[k].type))].map(t=>`<button class="chip" data-type="${t}" aria-pressed="${t==='All'}">${t}</button>`).join('')}</div>
-    <div id="matches" aria-live="polite"></div>`);
+function sourceIndex(tab){
+  return shell(lead('Source index','Browse selected historical materials and the scholarship behind the exhibitions. Each record includes a credit and a reading note.')+sourceFinder(false,tab));
+}
+function sourceFinder(horn,tab){
+  const filter=tab==='adl'?'ADL periodicals':'All';
+  return `<div class="finder">${icon('search',22)}<input type="search" id="query" data-scope="${horn?'horn':'all'}" placeholder="Search titles, excerpts or credits" aria-label="Search sources"></div>
+    <div class="filterbar">${['All','ADL periodicals',...new Set(keys(records).map(k=>records[k].type))].map(t=>`<button class="chip" data-type="${t}" aria-pressed="${t===filter}">${t}</button>`).join('')}</div>
+    <div id="matches" aria-live="polite"></div>`;
 }
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const match=(q,s)=>normalize(q).split(' ').every(w=>normalize(s).includes(w));
 function filterSources(){
   const type=$('[data-type][aria-pressed=true]').dataset.type;
-  const result=keys(records).filter(k=>(type==='All'||records[k].type===type)&&match($('#query').value,Object.values(records[k]).join(' ')));
+  const ids=$('#query').dataset.scope==='horn'?hornRecords:keys(records);
+  const result=ids.filter(k=>(type==='All'||records[k].type===type||(type==='ADL periodicals'&&records[k].issue))&&match($('#query').value,Object.values(records[k]).join(' ')));
   $('#matches').innerHTML=`<p>${result.length} ${result.length===1?'source':'sources'}${result.length?'':' · Try another term or filter.'}</p>`+list(result);
 }
 const singular={people:'person',places:'place',topics:'topic'};
@@ -191,7 +294,7 @@ function directory(kind){
 const otherWorks={
  john:['register'],catharine:['byBio'],nanibala:['nanibala','mission'],georgia:['burrus','nurse'],
  white:['record1919','forum','study'],hackett:['directory','dean'],horn:['writing','dean','freedom','journal'],
- hammill:['directory','dean'],richards:['radio','nbc'],canon:['radio']
+ jeanne:['message','news','wives','hinsdale'],murdoch:['directory','ministers'],hammill:['directory','dean'],richards:['radio','nbc'],canon:['radio']
 };
 function profile(kind,k) {
   const [title,sub,info,sourceKey]=dirs[kind][k];
@@ -200,28 +303,30 @@ function profile(kind,k) {
   const reads=keys(stories).filter(id=>sourceKey?stories[id].people.includes(k):stories[id].refs.some(ref=>ids.includes(ref)));
   return shell(crumb(kind,navGroups[kind][0])+`<div class="reading"><article>${lead(title,sourceKey?info:sub,sourceKey?sub:navGroups[kind][0])}
   ${group('Sources',ids.map(sourceLine).join(''))}</article>
-  <aside>${group('Collections',connected.map(collectionLine).join(''))}${group('Stories',reads.map(storyLine).join(''))}</aside></div>`);
+  <aside>${group('Collections',connected.map(collectionLine).join(''))}${shortGroup('Stories',reads,storyLine,6)}</aside></div>`);
 }
 function timePage(k) {
-  const index=timeline.findIndex(e=>e[0]===k);
-  const i=index<0?timeline.findIndex(e=>e[0]==='1973'):index;
-  const [year,title,text,id,c,context,s]=timeline[i];
-  const image=records[id].image?id:collections[c].cover;
-  const step=(off,label)=>link('timeline/'+timeline[(i+off+timeline.length)%timeline.length][0],label,'','chip');
+  const years=[...new Set(timeline.map(t=>t[0]))];
+  const year=years.includes(k)?k:'1973',i=years.indexOf(year);
+  const events=timeline.filter(t=>t[0]===year);
+  const step=(offset,title)=>link('timeline/'+years[(i+offset+years.length)%years.length],title,offset>0?'right':'left','chip');
   return shell(lead('Timeline','Choose a year to follow an event into the collections.')+
-    `<div class="years">${timeline.map(([y])=>`<a href="#timeline/${y}" ${year===y?'aria-current="date"':''}>${y}</a>`).join('')}</div>
-    <div class="time"><figure>${zoomPic(image)}<figcaption>${link('source/'+image,records[image].title+' · '+records[image].date,'info')}</figcaption></figure>
-    <div>${tag(year+' · '+collections[c].title)}<h2>${title}</h2><p>${text}</p>${context?`<p>${context}</p>`:''}<div class="actions">
-    ${bigLink('source/'+id,'View source','doc')}${link(s?'story/'+s:'collection/'+c,s?'Read story':'View collection',s?'book':'grid')}</div>
-    <div class="actions">${step(-1,'Previous event')}${step(1,'Next event')}</div></div></div>`);
+    `<div class="yearbar">${step(-1,'Previous')}<select id="year" aria-label="Choose year">${years.map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select>${step(1,'Next')}</div>
+    <div class="years">${years.map(y=>`<a href="#timeline/${y}" ${year===y?'aria-current="date"':''}>${y}</a>`).join('')}</div>
+    ${events.map(([,title,text,id,c,context,s,pic])=>{
+      const image=[pic,id,stories[s]?.img,collections[c].cover].find(key=>records[key]?.image);
+      return `<div class="time"><figure>${zoomPic(image)}<figcaption>${link('source/'+image,records[image].title+' · '+records[image].date,'info')}</figcaption></figure>
+        <div>${tag(year+' · '+collections[c].title)}<h2>${title}</h2><p>${text}</p>${context?`<p>${context}</p>`:''}
+        <div class="actions">${bigLink('source/'+id,'View source','doc')}${link(s?'story/'+s:'collection/'+c,s?'Read story':'View collection',s?'book':'grid')}</div></div></div>`;
+    }).join('')}`);
 }
 function about(){
   return shell(`<div class="reading"><article>${lead('About the Explorer','An English-language prototype for the Adventist Digital Library.','Project notes')}
   <p>What can a church announcement tell us about a decision? What might a private diary add? The Explorer invites you to read the documents side by side and decide how far each one takes you.</p>
-  <h2>Scope of this edition</h2><p>The Siegfried Horn pilot features five stories and six short diary selections previously quoted or reproduced by Lawrence T. Geraty in <em>Spectrum</em> (Spring 1999). Bracketed ellipses indicate omissions. We have normalized some punctuation and spacing.</p>
-  <p>Seven shorter previews propose future collections. Their records link to published accounts, inventories and selected documents. Complete diaries and audio recordings are outside this edition. The prototype does not query the live library catalog.</p>
+  <h2>Scope of this edition</h2><p>The Siegfried Horn pilot adapts research from ${external(exhibition,'Siegfried H. Horn · A Life in Context')}. ${link('paths','Seven reading paths')} connect 21 stories. The ${link('press','Diary &amp; press')} section pairs editorial notes with church publications. Six short diary selections were previously quoted or reproduced by Lawrence T. Geraty in <em>Spectrum</em> (Spring 1999). Bracketed ellipses indicate omissions. We have normalized some punctuation and spacing.</p>
+  <p>Seven shorter previews propose future collections. Their records link to published accounts, inventories and selected documents. The ${link('sources/adl','ADL periodicals')} filter lists the issues cited here. Follow the page references in the credits to find each article. Complete diaries and audio recordings are outside this edition. The prototype does not query the live library catalog.</p>
   <h2>Reading the evidence</h2><p>Quoted words belong to the writer. Stories, questions and reading notes are editorial interpretations. Biographies and finding aids help locate evidence but cannot stand in for an eyewitness account. Consult each credit to trace a claim or a photograph.</p>
-  <h2>Images and credits</h2><p>Image details and publication credits appear in the ${link('sources','source index')}. The opening photograph shows Horn at Heshbon in 1968, courtesy of the Horn Archaeological Museum, as printed in <em>Spectrum</em>. Its background includes a detail from ${link('source/index','Horn’s index')}. Display crops and tones vary by layout. Rights remain with the respective owners.</p>
+  <h2>Images and credits</h2><p>Image details and publication credits appear in the ${link('sources','source index')}. The opening photograph shows Horn at Heshbon in 1968, courtesy of the Horn Archaeological Museum, as printed in <em>Spectrum</em>. Its background includes a detail from ${link('source/index','Horn’s index')}. Selected periodical clippings come from <em>A Life in Context</em>. Their source records identify the publication and page. Display crops and tones vary by layout. Rights remain with the respective owners.</p>
   <p>Text is set in Libre Franklin and Source Serif 4, under the SIL Open Font License. The Batavia photograph is available under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>.</p>
   <h2>Your reading list</h2><p>Saved items are stored in this browser when local storage is available. External references require an internet connection.</p></article>
   <aside>${group('Start here',collectionLine('horn')+storyLine('lead')+sourceLine('voice')+sourceLine('index'))}</aside></div>`);
@@ -236,10 +341,16 @@ function addRecords(data,kind,render){
 }
 addRecords(collections,'collection',collectionLine);
 addRecords(stories,'story',storyLine);
+addRecords(readingPaths,'path',pathLine);
+for(const [id,r] of Object.entries(pairings)){
+  searchIndex.push({route:compareRoute(id),body:normalize(['compare diary press',records[id].date,records[id].title,...Object.values(r)].flat().join(' ')),render:()=>pairLine(id)});
+}
 for(const group of keys(dirs))addRecords(dirs[group],singular[group],k=>directoryLine(group,k));
 addRecords(records,'source',sourceLine);
-for(const [year,title,text] of timeline)searchIndex.push({route:'timeline/'+year,body:normalize(year+' '+title+' '+text),render:()=>line('timeline/'+year,title,'Timeline · '+year,'calendar')});
-searchIndex.push({route:'compare',body:'compare accounts diary dean 1973 newspapers',render:()=>line('compare','What did each reader learn?','Compare accounts · 1973','compare')});
+for(const year of new Set(timeline.map(t=>t[0]))){
+  const events=timeline.filter(t=>t[0]===year);
+  searchIndex.push({route:'timeline/'+year,body:normalize(events.flat().join(' ')),render:()=>line('timeline/'+year,events.map(t=>t[1]).join(' · '),'Timeline · '+year,'calendar')});
+}
 const entries=new Map(searchIndex.map(x=>[x.route,x]));
 for(const path of saved)if(!entries.has(path))saved.delete(path);
 function savedItems(){
@@ -273,7 +384,7 @@ function search(){
   input.focus();
   input.oninput=()=>{
     const q=normalize(input.value);
-    const hits=q?searchIndex.filter(o=>q.split(' ').every(w=>o.body.includes(w))):['collection/horn','story/lead','collection/1919','collection/women'].map(k=>entries.get(k));
+    const hits=q?searchIndex.filter(o=>q.split(' ').every(w=>o.body.includes(w))):['collection/horn','path/mission','compare/message','story/lead','collection/1919','collection/women'].map(k=>entries.get(k));
     $('#results').innerHTML=`<p>${q?(hits.length?hits.length+(hits.length===1?' result':' results'):'No matches. Try a surname or year.'):'Suggested reading'}</p>`+hits.map(item=>item.render()).join('');
     $('#results').scrollTop=0;
   };
@@ -288,9 +399,12 @@ function route(hash){
   switch(page){
     case 'collections':return collectionIndex();
     case 'collection':if(order.includes(k))return collection(k,tab);break;
-    case 'stories':return shell(lead('Stories','Five readings from the Siegfried Horn pilot. Follow the sources to explore each question in depth.')+grid(collections.horn.reads,storyCard,'three'));
-    case 'story':if(Object.hasOwn(stories,k))return article(k);break;
-    case 'sources':return sourceIndex();
+    case 'paths':return pathsPage();
+    case 'path':if(Object.hasOwn(readingPaths,k))return readingPath(k);break;
+    case 'press':return pressPage(k);
+    case 'stories':return shell(lead('Stories','Explore 21 stories about Siegfried Horn, from his years as a student to his last diary entry.')+grid(collections.horn.reads,storyCard,'three'));
+    case 'story':if(Object.hasOwn(stories,k))return article(k,tab);break;
+    case 'sources':return sourceIndex(k);
     case 'source':if(Object.hasOwn(records,k))return source(k);break;
     case 'topics':case 'people':case 'places':return directory(page);
     case 'topic':case 'person':case 'place':{
@@ -299,7 +413,10 @@ function route(hash){
       break;
     }
     case 'timeline':return timePage(k);
-    case 'compare':return shell(crumb('collection/horn',collections.horn.title)+lead('The reluctant dean','','Compare accounts · 1973')+comparison());
+    case 'compare':
+      if(k&&!Object.hasOwn(pairings,k))break;
+      if(k&&k!=='dean')return compareEntry(k);
+      return shell(crumb('collection/horn',collections.horn.title)+lead('The reluctant dean','','Compare accounts · 1973')+comparison());
     case 'about':return about();
     case 'saved':return savedItems();
     case 'home':case '':return home();
@@ -313,6 +430,11 @@ function render(){
   main.innerHTML=route(location.hash);
   document.title=(page==='home'?'Home':main.querySelector('h1')?.textContent||'Home')+' | Adventist History Explorer';
   if($('#query')){$('#query').oninput=filterSources;filterSources()}
+  if($('#year')&&location.hash.startsWith('#timeline')){
+    $('#year').onchange=e=>{location.hash='timeline/'+e.target.value};
+    const rail=$('.years'),current=$('.years [aria-current]');
+    if(current)rail.scrollLeft=current.offsetLeft-rail.clientWidth/2+current.offsetWidth/2;
+  }
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
 }
