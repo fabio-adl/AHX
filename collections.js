@@ -4,13 +4,13 @@ const collections = {
   horn: {
     title:'The Diaries of Siegfried Horn', headline:['The Diaries of','Siegfried Horn'],
     cover:'writing', dates:'1926–1993', kind:'Diaries', pilot:true,
-    intro:'Follow an Adventist archaeologist from wartime internment to the excavations at Heshbon through his diary, photographs and the church press.',
+    intro:'Follow an Adventist archaeologist from Java to the excavations at Heshbon through his diaries, photographs and the church press.',
     question:'What did Horn write on the eve of a vote?',
     paragraphs:[
       'Siegfried Horn was a missionary, a teacher and an archaeologist. His papers also introduce a man who counted his letters, doubted his administrative gifts and sometimes turned back halfway through a walk.',
       'Start on a Sunday night in January 1973. Colleagues had asked him to lead the Seventh-day Adventist Theological Seminary at Andrews University. His private response and the public announcements tell different parts of the story.'
     ],
-    refs:hornRecords, reads:['lead','dig','debate','books','record'], related:['byington','1919','photographs']
+    refs:hornRecords, reads:Object.keys(stories), related:['byington','1919','photographs']
   },
   byington: {
     title:'John Byington Diaries', headline:['John Byington','Diaries'], cover:'byPortrait',
@@ -36,7 +36,7 @@ const collections = {
       'In December 1974, archivist Frank Yost located a box of records after Donald Mansell asked him to look out for the transcripts. Spectrum printed excerpts in May 1979. The dates establish a long gap in circulation. They leave open questions about who could consult the material and why it took so long to reach a wider audience.'
     ],
     prompt:'Read Horn’s 1970 comment on historical authority. It predates the publication of the transcripts. Similar concerns alone do not establish that he knew about the conversation.',
-    refs:['council','record1919','forum','study'],related:['horn','1888']
+    refs:['council','record1919','forum','study','dallas','consult'],related:['horn','1888']
   },
   women: {
     title:'Women in Adventist History', headline:['Women in','Adventist History'],cover:'nanibala',
@@ -49,7 +49,7 @@ const collections = {
       'Much of what we know comes through people writing about her. A photograph shows her as a girl. The question of how she would have described her own vocation remains.'
     ],
     prompt:'Open the two biographies and follow the footnotes. Which authors appear in both accounts?',
-    refs:['nanibala','nurse','mission','burrus'],related:['missions','byington']
+    refs:['nanibala','nurse','mission','burrus','wives','hinsdale'],related:['missions','byington']
   },
   '1888': {
     title:'The 1888 General Conference', headline:['The 1888','General Conference'],cover:'bulletin',
@@ -75,7 +75,7 @@ const collections = {
       'Decades later, another account of mission life turns on the practical work of a woman in Java. Jeanne Horn packed the books that allowed her husband to study during his internment.'
     ],
     prompt:'Compare the people named in the two accounts. What kinds of work earn someone a place in a published biography?',
-    refs:['burrus','mission','nurse','java','bio'],related:['women','horn']
+    refs:['burrus','mission','nurse','java','bio','sent','canoe','message','news','wives'],related:['women','horn']
   },
   photographs: {
     title:'Adventism Through Photographs', headline:['Adventism Through','Photographs'],cover:'visit',
@@ -88,7 +88,7 @@ const collections = {
       'Open each picture to inspect it without the display crop. Check the caption after you have described what you see. Which names, dates and places could you supply from the image alone?'
     ],
     prompt:'Compare the view from the first morning with the royal visit. Whose work is easiest to overlook?',
-    refs:['field','pottery','writing','visit','report'],related:['horn','1919']
+    refs:['field','pottery','writing','visit','report','tents','temple','amarna','greek','planning'],related:['horn','1919']
   },
   voices: {
     title:'Voices of Adventism', headline:['Voices of','Adventism'],cover:'radio',
@@ -121,22 +121,27 @@ Object.assign(people,{
 
 // A record can be part of several collections or trails.
 const trails = {
-  authority:['Faith and historical authority','How do teachers decide which sources to trust?',['bulletin','record1919','forum','study','response']],
-  education:['Higher education','What makes room for scholarship inside a church?',['freedom','auss','dean','bio']],
-  work:['Work behind the scenes','Which people made someone else’s work possible?',['register','mission','java','air','letters']],
-  evidence:['Archaeology and the Bible','How do researchers date a place or an event?',['pottery','choice','report','future','origins']],
+  authority:['Faith and historical authority','How do teachers decide which sources to trust?',['bulletin','record1919','forum','study','response','pierson','rocks','dallas','consult']],
+  education:['Higher education','What makes room for scholarship inside a church?',['freedom','auss','dean','bio','campus','faculty','proposal','session','nightshift']],
+  work:['Work behind the scenes','Which people made someone else’s work possible?',['register','mission','java','air','letters','wives','hinsdale','news']],
+  evidence:['Archaeology and the Bible','How do researchers date a place or an event?',['pottery','choice','report','future','origins','plan','methods','papyri','arks','finding','headline','exodus','results']],
   leadership:['Church leadership','Who speaks for an institution?',['byBio','record1888','directory','review','dean']],
-  media:['Print and broadcasting','How did a local story reach a wider public?',['bulletin','radio','nbc','lake','voice']]
+  media:['Print and broadcasting','How did a local story reach a wider public?',['bulletin','radio','nbc','lake','voice','hornRegister','news','paper','samaria','footsteps','memories']]
 };
 const places = {
   michigan:['Battle Creek','Michigan, United States',['byBio','register','nurse']],
   minneapolis:['Minneapolis','Minnesota, United States',['bulletin','record1888']],
   kolkata:['Kolkata (Calcutta)','West Bengal, India',['mission','burrus','nurse','nanibala']],
   takoma:['Takoma Park','Washington, D.C. area, United States',['council','record1919']],
-  java:['Jakarta (Batavia)','Java, Indonesia',['java','bio','voice']],
+  java:['Jakarta (Batavia)','Java, Indonesia',['java','bio','voice','train','detention','news','wives']],
+  dehradun:['Dehra Dun','Uttarakhand, India',['marked','tarrnews','news','lesson','paper','reckoning','photo']],
+  chicago:['Chicago and Hinsdale','Illinois, United States',['masters','hinsdale','nightshift','doctorate','ostraca']],
+  montemorelos:['Montemorelos','Nuevo León, Mexico',['mexico','proposal','session']],
+  elephantine:['Elephantine','Aswan, Egypt',['ostraca','sherds','papyri']],
+  shechem:['Shechem','Tell Balata, near Nablus',['plan','centuries','tents','methods','temple','strata','sector','figure','metal']],
   glendale:['Glendale','California, United States',['radio','air','nbc']],
-  andrews:['Berrien Springs','Michigan, United States',['directory','dean','review','lake','forum']],
-  hesban:['Tell Hesban (Heshbon)','Jordan',['writing','visit','field','pottery','choice','future']],
+  andrews:['Berrien Springs','Michigan, United States',['directory','dean','review','lake','forum','handover','successor','doctoral','gift']],
+  hesban:['Tell Hesban (Heshbon)','Jordan',['writing','visit','field','pottery','choice','future','signs','greek','stone','railway']],
   islands:['Galápagos Islands','Ecuador',['journal']]
 };
 const timeline = [
@@ -149,5 +154,5 @@ const timeline = [
   ['1942','Listeners write back','The Voice of Prophecy launched a Bible correspondence school as its reach expanded nationally.','radio','voices'],
   ['1974','A box of transcripts','Frank Yost located conference transcripts in December. Donald Mansell recognized their significance.','record1919','1919'],
   ['1979','From archive to print','Spectrum published excerpts of the teachers’ conversations six decades after the meetings.','record1919','1919'],
-  ...hornTimeline.map(([y,title,life,context,source,story])=>[y,title,life,source,'horn',context,story])
+  ...hornTimeline.map(([y,title,life,context,source,story,image])=>[y,title,life,source,'horn',context,story,image])
 ].sort((a,b)=>Number(a[0])-Number(b[0]));
