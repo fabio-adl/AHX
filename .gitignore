@@ -6,3 +6,5 @@ private/
 scratch/
 *.log
 Adventist-History-Explorer.html
+__pycache__/
+*.pyc

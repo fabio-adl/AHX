@@ -19,9 +19,9 @@ For a single portable HTML file, run `node portable.cjs` from this folder. The f
 
 ## Scope
 
-This edition adapts the public research, editorial notes and selected illustrations from [Siegfried H. Horn, A Life in Context](https://horn-life-in-context-car.bigwallaby128.chatgpt.site/) through version 7. It is a curated snapshot. Later edits to the exhibition do not automatically change the Explorer.
+This edition adapts the public research, editorial notes and selected illustrations from [Siegfried H. Horn, A Life in Context](https://horn-life-in-context-car.bigwallaby128.chatgpt.site/) through version 7. Version 7 is the starting point for [reviewed synchronization](tools/README.md). A local check prepares a private comparison and portable preview for editorial approval. The public website changes only through a separate release.
 
-The Horn pilot offers seven reading paths through 21 stories. [Diary & press](https://fabio-adl.github.io/AHX/#press) pairs 57 diary references with published accounts. Four more diary records appear elsewhere in the pilot. The [ADL periodicals filter](https://fabio-adl.github.io/AHX/#sources/adl) lists 93 distinct issues. The issue link opens the catalog record. Use the printed page in the credit to locate an article. Catalog dates can differ from the printed date, as in the March 1973 Lake Union Herald.
+The initial synchronized edition offers seven reading paths through 21 stories. [Diary & press](https://fabio-adl.github.io/AHX/#press) pairs 57 diary references with published accounts. Four more diary records appear elsewhere in the pilot. The [ADL periodicals filter](https://fabio-adl.github.io/AHX/#sources/adl) lists 93 distinct issues. The issue link opens the catalog record. Use the printed page in the credit to locate an article. Catalog dates can differ from the printed date, as in the March 1973 Lake Union Herald.
 
 Only six short quotations appear in the Explorer’s diary excerpt section. They were previously quoted or reproduced in Lawrence T. Geraty’s [1999 Spectrum article](https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf). Other diary records use editorial notes and links to selected details in the original exhibition. No complete transcriptions or private repository connections are included.
 

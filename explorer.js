@@ -323,7 +323,7 @@ function timePage(k) {
 function about(){
   return shell(`<div class="reading"><article>${lead('About the Explorer','An English-language prototype for the Adventist Digital Library.','Project notes')}
   <p>What can a church announcement tell us about a decision? What might a private diary add? The Explorer invites you to read the documents side by side and decide how far each one takes you.</p>
-  <h2>Scope of this edition</h2><p>The Siegfried Horn pilot adapts research from ${external(exhibition,'Siegfried H. Horn · A Life in Context')}. ${link('paths','Seven reading paths')} connect 21 stories. The ${link('press','Diary &amp; press')} section pairs editorial notes with church publications. Six short diary selections were previously quoted or reproduced by Lawrence T. Geraty in <em>Spectrum</em> (Spring 1999). Bracketed ellipses indicate omissions. We have normalized some punctuation and spacing.</p>
+  <h2>Scope of this edition</h2><p>The Siegfried Horn pilot adapts research from ${external(exhibition,'Siegfried H. Horn · A Life in Context')}. Explore ${keys(stories).length} stories through ${link('paths',keys(readingPaths).length+' reading paths')}. The ${link('press','Diary &amp; press')} section pairs editorial notes with church publications. Six short diary selections were previously quoted or reproduced by Lawrence T. Geraty in <em>Spectrum</em> (Spring 1999). Bracketed ellipses indicate omissions. We have normalized some punctuation and spacing.</p>
   <p>Seven shorter previews propose future collections. Their records link to published accounts, inventories and selected documents. The ${link('sources/adl','ADL periodicals')} filter lists the issues cited here. Follow the page references in the credits to find each article. Complete diaries and audio recordings are outside this edition. The prototype does not query the live library catalog.</p>
   <h2>Reading the evidence</h2><p>Quoted words belong to the writer. Stories, questions and reading notes are editorial interpretations. Biographies and finding aids help locate evidence but cannot stand in for an eyewitness account. Consult each credit to trace a claim or a photograph.</p>
   <h2>Images and credits</h2><p>Image details and publication credits appear in the ${link('sources','source index')}. The opening photograph shows Horn at Heshbon in 1968, courtesy of the Horn Archaeological Museum, as printed in <em>Spectrum</em>. Its background includes a detail from ${link('source/index','Horn’s index')}. Selected periodical clippings come from <em>A Life in Context</em>. Their source records identify the publication and page. Display crops and tones vary by layout. Rights remain with the respective owners.</p>
@@ -402,7 +402,7 @@ function route(hash){
     case 'paths':return pathsPage();
     case 'path':if(Object.hasOwn(readingPaths,k))return readingPath(k);break;
     case 'press':return pressPage(k);
-    case 'stories':return shell(lead('Stories','Explore 21 stories about Siegfried Horn, from his years as a student to his last diary entry.')+grid(collections.horn.reads,storyCard,'three'));
+    case 'stories':return shell(lead('Stories',`Explore ${keys(stories).length} stories about Siegfried Horn, from his years as a student to his last diary entry.`)+grid(collections.horn.reads,storyCard,'three'));
     case 'story':if(Object.hasOwn(stories,k))return article(k,tab);break;
     case 'sources':return sourceIndex(k);
     case 'source':if(Object.hasOwn(records,k))return source(k);break;
