@@ -8,12 +8,12 @@ import subprocess
 import sys
 import tempfile
 
+from horn_panel import pending_run, panel, REVIEW
 from horn_source import project, public_data, require
 from horn_sync import ROOT, prepare, preflight
 
 PUBLIC = 'fabio-adl/AHX'
 PRIVATE = 'fabio-adl/AHX-review'
-RELEASE = 'https://github.com/fabio-adl/AHX/actions/workflows/horn-release.yml'
 BUNDLE = ('records.js', 'baseline.json', 'review.html', 'preview.html')
 
 
@@ -54,14 +54,6 @@ def package(status, folder, output, main, pages, supplied=None):
     shutil.copyfile(folder / 'review.html', output / 'review.html')
     if status == 'REVIEW':
         shutil.copyfile(folder / 'preview.html', output / 'preview.html')
-        code = approval_id(folder, main, pages)
-        (output / 'approval.txt').write_text(
-            'AHX editorial review\n\nOpen review.html and preview.html after extracting this ZIP. '
-            'Check the sources, interpretation, dates and privacy before approving.\n\n'
-            f'To publish this exact revision, a maintainer must open\n{RELEASE}\n'
-            'Choose Run workflow on main, select publish and paste only this approval code.\n\n'
-            f'{code}\n\nMain {main}\nPages {pages}\n'
-            'A change to the candidate or either branch requires a fresh review.\n')
 
 
 def run():
@@ -72,44 +64,56 @@ def run():
         require(os.environ['IS_PRIVATE'] == 'true' and action in ('review', 'sample'), 'Private only')
     else:
         require(os.environ['GITHUB_REPOSITORY'] == PUBLIC and
-                os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch' and
-                action in ('check', 'publish'), 'Manual workflow only')
+                os.environ['GITHUB_EVENT_NAME'] in ('workflow_dispatch', 'schedule', 'push') and
+                os.environ['GITHUB_RUN_ATTEMPT'] == '1' and
+                action in ('stage', 'publish'), 'Start a new run from main')
     main, pages = revisions()
     if not review:
         require(main == os.environ['GITHUB_SHA'], 'Main advanced')
     if action == 'publish':
         require(re.fullmatch('[a-f0-9]{64}', os.environ['APPROVAL']), 'Missing approval')
-    status, folder = prepare(ROOT, project(public_data()))
+    events = []
+    status, folder = prepare(ROOT, project(public_data()), changes=events)
     target = ROOT.parent / 'handoff'
+    if action == 'publish':
+        package(status, folder, target, main, pages, os.environ['APPROVAL'])
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            print(f'pages={pages}', file=f)
+            print('approved=true', file=f)
+        return
     if not review:
-        if action == 'publish':
-            package(status, folder, target, main, pages, os.environ['APPROVAL'])
-            with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-                print(f'pages={pages}', file=f)
-                print('approved=true', file=f)
+        require(status != 'BLOCKED', 'Check failed')
+        if status == 'REVIEW':
+            edition = approval_id(folder, main, pages)
+            previous = pending_run(main, edition)
+            if previous:
+                message = f'[A decision is already pending for this edition]({previous}).'
+            else:
+                with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                    print(f'edition={edition}', file=f)
+                message = 'Waiting for the editor. Only approve from the matching private comparison.'
         else:
-            require(status != 'BLOCKED', 'Check failed')
+            message = 'No editorial action is needed.'
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+            print(f'## Horn publication\n\n{message}\n\n[Open private reviews]({REVIEW})', file=f)
         return
     package(status, folder, target, main, pages)
-    message = {
-        'CURRENT': 'The research matches the accepted baseline. There is nothing to approve.',
-        'REVIEW': 'Extract the private archive, compare **review.html** and **preview.html**, '
-                  'then read **approval.txt**. Only approve the version you reviewed.',
-        'BLOCKED': 'Publication is blocked. Download the private review report to inspect conflicts.'
-    }[status]
+    decision = None
+    if status == 'REVIEW':
+        decision = pending_run(main, approval_id(folder, main, pages))
+    summary = panel(status, events, decision)
     if action == 'sample' and status == 'CURRENT':
         target.mkdir()
         with tempfile.TemporaryDirectory() as tmp:
             preview = preflight(ROOT, (ROOT / 'records.js').read_text(), Path(tmp))
         (target / 'preview.html').write_bytes(preview)
         (target / 'README.txt').write_text('Current edition for testing. No pending release or approval code.')
-        message += ' A copy of the accepted edition is attached for testing.'
+        summary += '\n\nA copy of the accepted edition is attached for testing.'
     with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
         print('state=' + status, file=f)
         print('bundle=' + str(target.exists()).lower(), file=f)
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-        print(f'## Horn · {status}\n\n{message}\n\nExplorer revision `{main[:12]}`. '
-              'Nothing was published.', file=f)
+        print(summary, file=f)
 
 
 if __name__ == '__main__':

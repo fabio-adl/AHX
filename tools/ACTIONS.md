@@ -1,23 +1,23 @@
-# Horn editorial review on GitHub Actions
+# Review Horn in the browser
 
-The public Explorer and its editorial previews use separate repositories. No local scheduler, personal access token or connection to the internal archive is needed.
+Sign into GitHub and open [Private Horn review](https://github.com/fabio-adl/AHX-review/actions/workflows/horn-review.yml). Choose the latest successful run on `main` and read its **Summary**. The comparison is private. The publication decision belongs to the public Explorer.
 
-## For the editor
+## Editorial review
 
-1. Sign in and open the [private review runs](https://github.com/fabio-adl/AHX-review/actions/workflows/horn-review.yml). Check the latest run on `main`. The schedule is 9 a.m. in Michigan. Use **Run workflow** for an extra check.
-2. **CURRENT** means there is nothing new. **BLOCKED** indicates a conflict or failed check. Only a conflict report is available in that case. **REVIEW** provides an artifact containing a proposed edition.
-3. Download and extract the ZIP within seven days. Open `review.html`, follow the links to `preview.html` and check the text, dates, sources, image choices and permissions. Keep the extracted files private. To decline an edition, leave it unpublished.
-4. When ready to publish, open [Release reviewed Horn edition](https://github.com/fabio-adl/AHX/actions/workflows/horn-release.yml) in the public repository. On **main**, select **Run workflow**, choose **publish**, and paste only the 64-character code from `approval.txt`. The manual run is the authorization to publish. The **check** option does not publish.
-5. Verify the successful run and the [live pilot](https://fabio-adl.github.io/AHX/#collection/horn). If the version changed before approval, repeat the private review. If the two branches have advanced but the Pages build failed, inspect the Pages job and retry the build for the approved commit.
+1. Look at the totals and compare existing entries side by side. Expand a new entry by its title to read the wording, dates, related material and source credits. Verify interpretation and publication permissions. If the edition is current there is nothing to approve. A conflict blocks the edition.
+2. Use **Review publication on GitHub** in that comparison. The link opens the public run that matches this exact edition. Opening it has no effect on the site. Do not follow a different approval notification or paste private details in a public comment.
+3. Select **Review deployments** and check **horn-publication**. As the designated editor, select **Approve and deploy** to authorize the entire edition, **Reject** to stop this run, or leave it waiting. GitHub records the decision publicly. A later check can propose an outstanding change again.
+4. Verify the successful release and [live Horn pilot](https://fabio-adl.github.io/AHX/#collection/horn). If a check fails, read the run status before trying again. An outdated approval cannot release a new edition. If only the Pages build failed after the approved commits were pushed, check the Pages job and retry the build for those commits.
 
-A sample requested with **Run workflow** in the private repository includes the current edition when there is no pending change. It cannot be approved as a new release.
+A download is optional. For a full offline walkthrough, extract the private artifact within seven days and open `preview.html`. The private comparison in the run summary follows the repository's workflow history retention. Keep the repository private and limit read access to editors.
 
-## For maintainers
+## Refresh the panel
 
-The private repository runs an isolated check against both public AHX branches. It never receives permission to push to AHX. Keep the review repository private and restrict its readers to authorized editors. Anyone with read access can download its retained artifacts. Never make it public while it has review history.
+The public [publication workflow](https://github.com/fabio-adl/AHX/actions/workflows/horn-release.yml) checks for a pending edition at 8:23 a.m. Michigan time. The [private comparison](https://github.com/fabio-adl/AHX-review/actions/workflows/horn-review.yml) runs at 9 a.m. Schedules can be delayed. To refresh manually, choose **Run workflow** on `main` in the public workflow first. Once it reaches the approval step or identifies an existing request, choose **Run workflow** on `main` in the private workflow. A missing match disables the decision link. Start a new run instead of rerunning an older attempt.
 
-The public workflow runs manually on `main`. Its first job has no write permissions. It rebuilds the candidate from the public exhibition and checks both branch revisions and the precise review files against the submitted digest. No private report or preview is uploaded in the public repository. A stale approval, a conflict, or a failed validation stops the run. Only the two approved data files pass to the release job. The code identifies an edition. It is not a password or a substitute for GitHub access controls.
+## Controls
 
-The release job uses the short-lived workflow token to push both branches atomically, request a Pages build and verify the live files. It preserves the Pages metadata and never copies the review directory. It does not publish the original diary transcripts or import new quotations and images.
-
-Local fallback instructions are in [the workstation guide](README.md). Run `python3 -B tests/test_horn_cloud.py` to check the artifact boundaries and approval behavior.
+- The private run has no write permission to the Explorer. It reads the public exhibition and builds the proposal independently. It finds an outstanding public decision by matching a fingerprint of both branch revisions, data, baseline, comparison and standalone preview. The public request contains only the fingerprint and operational metadata.
+- The `horn-publication` environment requires the repository owner to review. The decision job checks the recorded GitHub approval, the editor ID, and the environment ID. A replacement environment or editor requires a reviewed workflow and test update. There is no manual code entry.
+- The next job rebuilds the edition and compares the fingerprint. Only approved public data files reach the separate write job, which updates both branches atomically, requests a Pages build and verifies live bytes. Original transcripts, new direct diary quotations and new images stay outside the automatic import.
+- Test with `python3 -B -m unittest discover -s tests` and `node tests/check.cjs`. See [local fallback](README.md) for separate workstation checks.

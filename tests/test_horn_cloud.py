@@ -30,8 +30,8 @@ class CloudTests(unittest.TestCase):
 
     def test_private_preview(self):
         self.bundle()
-        self.assertEqual(self.files(), {'approval.txt', 'preview.html', 'review.html'})
-        self.assertIn(self.code, (self.output / 'approval.txt').read_text())
+        self.assertEqual(self.files(), {'preview.html', 'review.html'})
+        self.assertNotIn('approval.txt', self.files())
 
     def test_approved_handoff_has_no_review_files(self):
         self.bundle(approved=self.code)

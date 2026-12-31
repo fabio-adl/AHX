@@ -1,25 +1,62 @@
-name: Release reviewed Horn edition
+name: Review and publish Horn
 
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: Select publish only after a private editorial review
-        required: true
-        type: choice
-        options: [check, publish]
-        default: check
-      approval:
-        description: For publish only, paste the code from approval.txt
-        type: string
-        required: false
+  schedule:
+    - cron: '23 8 * * *'
+      timezone: America/Detroit
+  push:
+    branches: [main]
+    paths: ['.github/workflows/horn-release.yml']
 
 permissions: {}
-concurrency: horn-editorial-release
 
 jobs:
+  stage:
+    name: Prepare a publication request
+    if: github.repository == 'fabio-adl/AHX' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: horn-prepare-request
+    outputs:
+      edition: ${{ steps.check.outputs.edition }}
+    steps:
+      - name: Read the public Explorer
+        run: git clone --quiet --no-tags --depth=1 --no-single-branch --branch main https://github.com/fabio-adl/AHX.git explorer
+      - name: Identify the edition without sharing previews or source text
+        id: check
+        env:
+          HORN_MODE: stage
+        run: bash explorer/tools/run-horn-check.sh
+
+  decision:
+    needs: stage
+    if: needs.stage.outputs.edition != ''
+    name: Editorial approval ${{ needs.stage.outputs.edition }}
+    environment: horn-publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      reviewer: ${{ steps.authorize.outputs.reviewer }}
+    steps:
+      - name: Require a recorded approval from the designated editor
+        id: authorize
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e 'any(.[]; .state == "approved" and .user.id == 175033677 and
+              any(.environments[]; .name == "horn-publication" and .id == 32783358439))' >/dev/null
+          echo 'reviewer=175033677' >> "$GITHUB_OUTPUT"
+
   verify:
-    if: github.repository == 'fabio-adl/AHX' && github.ref == 'refs/heads/main'
+    name: Rebuild and compare the approved edition
+    needs: [stage, decision]
+    if: needs.decision.outputs.reviewer == '175033677' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -31,11 +68,11 @@ jobs:
       - name: Verify the exact edition without publishing previews or source text
         id: check
         env:
-          HORN_MODE: ${{ inputs.mode }}
-          APPROVAL: ${{ inputs.approval }}
+          HORN_MODE: publish
+          APPROVAL: ${{ needs.stage.outputs.edition }}
         run: bash explorer/tools/run-horn-check.sh
       - name: Transfer only the approved public data
-        if: inputs.mode == 'publish' && steps.check.outputs.approved == 'true'
+        if: steps.check.outputs.approved == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: accepted-${{ github.run_attempt }}
@@ -45,8 +82,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   release:
-    if: inputs.mode == 'publish' && needs.verify.outputs.approved == 'true'
-    needs: verify
+    if: needs.verify.outputs.approved == 'true' && needs.decision.outputs.reviewer == '175033677' && github.run_attempt == '1'
+    needs: [decision, verify]
+    concurrency: horn-editorial-release
     permissions:
       contents: write
       pages: write
@@ -64,7 +102,8 @@ jobs:
         working-directory: explorer
         env:
           GH_TOKEN: ${{ github.token }}
-          HORN_MODE: ${{ inputs.mode }}
+          HORN_MODE: publish
+          REVIEWER_ID: ${{ needs.decision.outputs.reviewer }}
           REVIEWED_PAGES: ${{ needs.verify.outputs.pages }}
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

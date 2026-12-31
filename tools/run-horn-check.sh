@@ -6,4 +6,5 @@ python3 -m pip install --disable-pip-version-check --no-cache-dir --no-deps \
 node tests/check.cjs
 python3 -B tests/test_horn_sync.py
 python3 -B tests/test_horn_cloud.py
+python3 -B tests/test_horn_panel.py
 python3 -B tools/horn_cloud.py

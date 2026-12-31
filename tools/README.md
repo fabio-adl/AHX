@@ -18,7 +18,7 @@ node tests/check.cjs
 python3 -B tools/horn_sync.py check
 ```
 
-The scheduled local check uses this same command. A fresh clone does not install a schedule. No GitHub secrets or access to the archives are required.
+The [browser review](ACTIONS.md) runs on GitHub. This workstation command is an optional fallback. A fresh clone does not install a schedule. No GitHub secrets or access to the archives are required.
 
 | Result | Editorial action |
 | --- | --- |

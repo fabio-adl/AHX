@@ -186,7 +186,7 @@ def snapshot(root):
     return digest({p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files})
 
 
-def prepare(root, upstream, approval=None):
+def prepare(root, upstream, approval=None, *, changes=None):
     original = (root / 'records.js').read_text()
     local = read_records(original)
     prior = json.loads((root / BASE).read_text())
@@ -211,6 +211,8 @@ def prepare(root, upstream, approval=None):
             except (ValueError, subprocess.TimeoutExpired) as error:
                 events.append(('Hold', 'records', 'validation', 'Failed checks', None, str(error)))
                 ready = False
+    if changes is not None:
+        changes.extend(events)
     report_text = report(token, events, ready)
     if approval:
         require(ready and folder.is_dir(), 'No valid local preview for this approval')

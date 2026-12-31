@@ -2,7 +2,9 @@
 # Use only after the isolated verification job has confirmed the exact preview.
 set -euo pipefail
 test "$GITHUB_REPOSITORY" = fabio-adl/AHX
-test "$GITHUB_EVENT_NAME" = workflow_dispatch
+[[ "$GITHUB_EVENT_NAME" =~ ^(workflow_dispatch|schedule|push)$ ]]
+test "$GITHUB_RUN_ATTEMPT" = 1
+test "$REVIEWER_ID" = 175033677
 test "$GITHUB_REF" = refs/heads/main
 test "$HORN_MODE" = publish
 test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
