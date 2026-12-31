@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from horn_cloud import BUNDLE, approval_id, package
+from horn_source import paragraph
 
 
 class CloudTests(unittest.TestCase):
@@ -43,6 +44,12 @@ class CloudTests(unittest.TestCase):
     def test_no_change(self):
         self.bundle('CURRENT')
         self.assertFalse(self.output.exists())
+
+    def test_journey_features_become_source_groups(self):
+        for module, link in [('walkJournal', 'walks'), ('shaftViews', 'ledger87'),
+                             ('travelStops', 'sites89'), ('clippedLine', 'giants'),
+                             ('museumPair', 'program')]:
+            self.assertIn(link, paragraph('~' + module)[1:].split(','))
 
     def test_no_invalid_public_output(self):
         for status in ('BLOCKED', 'CURRENT', 'PENDING'):

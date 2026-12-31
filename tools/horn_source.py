@@ -14,7 +14,10 @@ RESERVED = set('__proto__ prototype constructor toString valueOf hasOwnProperty'
 QUOTES = {'dean', 'forum', 'freedom', 'origins', 'letters', 'journal'}
 TOKENS = {'~ledger': '~hornRegister', '~shechemSeries': '~plan,centuries,tents',
           '~sixPlans': '~strata,levels', '~object1668': '~signs,greek',
-          '~fiveWeeks': '~restart,team,science,results,railway'}
+          '~fiveWeeks': '~restart,team,science,results,railway',
+          '~walkJournal': '~walks,classroom', '~shaftViews': '~ledger87,classroom',
+          '~travelStops': '~nebo,sites89,cairo', '~clippedLine': '~giants,placejob',
+          '~museumPair': '~program,reopen,naming'}
 HOSTS = r'(?:www\.andrews\.edu|digitalcommons\.andrews\.edu|commons\.wikimedia\.org|encyclopedia\.adventist\.org|adventistdigitallibrary\.org)'
 
 
