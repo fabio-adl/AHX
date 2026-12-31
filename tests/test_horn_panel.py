@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from horn_panel import ACTIONS, panel, pending_run
+from horn_panel import ACTIONS, panel, panel_parts, pending_run
 
 
 class PanelTests(unittest.TestCase):
@@ -67,7 +67,12 @@ class PanelTests(unittest.TestCase):
         self.assertIn('<b>A heading</b>', result)
         self.assertIn('Illustrations · paper,image', result)
         self.assertLess(result.index('</details>'), result.index(self.link))
-        self.assertNotIn(self.link, panel('REVIEW', [story] * 500, self.link))
+        parts = panel_parts('REVIEW', [story] * 121, self.link)
+        self.assertEqual(len(parts), 3)
+        self.assertEqual([p.count('<details>') for p in parts], [50, 50, 21])
+        self.assertNotIn(self.link, ''.join(parts[:-1]))
+        self.assertIn(self.link, parts[-1])
+        self.assertTrue(all(len(p.encode()) < 34_000 for p in parts))
 
     def test_required_review(self):
         workflow = (ROOT/'.github/workflows/horn-release.yml').read_text()

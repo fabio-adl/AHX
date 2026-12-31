@@ -1,6 +1,6 @@
 # Review Horn in the browser
 
-Sign into GitHub and open [Private Horn review](https://github.com/fabio-adl/AHX-review/actions/workflows/horn-review.yml). Choose the latest successful run on `main` and read its **Summary**. The comparison is private. The publication decision belongs to the public Explorer.
+Sign into GitHub and open [Private Horn review](https://github.com/fabio-adl/AHX-review/actions/workflows/horn-review.yml). Choose the latest successful run on `main` and read its **Summary**. Read all numbered parts on the same page. The decision link follows the last item. The comparison is private. The publication decision belongs to the public Explorer.
 
 ## Editorial review
 

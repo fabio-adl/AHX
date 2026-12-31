@@ -1,5 +1,6 @@
 """Build a private Actions review, or validate a separately approved release."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -8,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from horn_panel import pending_run, panel, REVIEW
+from horn_panel import pending_run, panel_parts, REVIEW
 from horn_source import project, public_data, require
 from horn_sync import ROOT, prepare, preflight
 
@@ -101,7 +102,14 @@ def run():
     decision = None
     if status == 'REVIEW':
         decision = pending_run(main, approval_id(folder, main, pages))
-    summary = panel(status, events, decision)
+    parts = panel_parts(status, events, decision)
+    summary = parts[0]
+    pages = []
+    if len(parts) > 1:
+        require(os.environ.get('PANEL_PAGES') == '1', 'Private workflow needs paged summaries')
+        for i, part in enumerate(parts[1:], 2):
+            (target / f'part-{i}.md').write_text(part + '\n')
+            pages.append(i)
     if action == 'sample' and status == 'CURRENT':
         target.mkdir()
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,6 +118,7 @@ def run():
         (target / 'README.txt').write_text('Current edition for testing. No pending release or approval code.')
         summary += '\n\nA copy of the accepted edition is attached for testing.'
     with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+        print('pages=' + json.dumps(pages), file=f)
         print('state=' + status, file=f)
         print('bundle=' + str(target.exists()).lower(), file=f)
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:

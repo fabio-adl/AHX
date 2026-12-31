@@ -98,13 +98,13 @@ def card(event):
             f'| {cell(before, table, row)} | {cell(after, table, row)} |')
 
 
-def panel(status, events, link):
+def panel_parts(status, events, link):
     counts = Counter(event[0] for event in events)
     additions = counts['Add']
     lines = ['## Adventist History Explorer · Horn', '**Private editorial review**'
              f'　·　[A Life in Context]({ORIGIN})　·　[Published Explorer]({LIVE}collection/horn)']
     if status == 'CURRENT':
-        return '\n\n'.join(lines + ['The published edition is current. No decision is needed.'])
+        return ['\n\n'.join(lines + ['The published edition is current. No decision is needed.'])]
     require(status in ('REVIEW', 'BLOCKED') and events, 'Unexpected review')
     lines += [f'### {len(events)} changes', '| New entries | Edits | Already aligned | Conflicts |\n'
               '| ---: | ---: | ---: | ---: |\n'
@@ -124,20 +124,43 @@ def panel(status, events, link):
     lines += ['Check the wording, dates, source credits and permissions. '
               'Expand a title to read a proposed entry. The editorial decision follows the last item. '
               'If any content is missing, do not approve.']
-    edits = [card(e) for e in events if e[0] != 'Add']
-    if edits:
-        lines += ['### Changes to existing entries', *edits]
-    for table, title in SECTIONS.items():
-        items = [card(e) for e in events if e[0] == 'Add' and e[1] == table]
-        if items:
-            lines += [f'### {title} · {len(items)} new', *items]
     require(all(e[1] in SECTIONS for e in events), 'Unsupported section')
-    lines += ['---', f'### Editorial decision · {len(events)} changes', decision]
-    result = '\n\n'.join(lines)
-    # The web UI can cut off long summaries well below the upload limit.
-    # A partial panel must never carry a decision link.
-    if len(result.encode()) > 56_000:
-        return '\n\n'.join(lines[:4] + [
-            '**Browser review unavailable for this unusually large edition.** '
-            'The full private report is in the artifact. Do not approve from a partial comparison.'])
-    return result
+    groups = [('Changes to existing entries', [e for e in events if e[0] != 'Add'])]
+    for table, title in SECTIONS.items():
+        groups.append((title, [e for e in events if e[0] == 'Add' and e[1] == table]))
+
+    # GitHub can truncate rendered summaries well below its file upload limit.
+    # Keep sections intact whenever possible. Never split an individual comparison.
+    chunks = [{'lines': lines, 'items': 0, 'size': len('\n\n'.join(lines).encode())}]
+    for title, group in groups:
+        cards = [card(e) for e in group]
+        while cards:
+            chunk = chunks[-1]
+            size = sum(len(c.encode()) + 2 for c in cards)
+            if chunk['items'] and (chunk['size'] + size > 32_000 or chunk['items'] + len(cards) > 50):
+                chunk = {'lines': [], 'items': 0, 'size': 0}
+                chunks.append(chunk)
+            batch = []
+            while cards and chunk['items'] < 50:
+                size = len(cards[0].encode()) + 2
+                if chunk['size'] + size > 32_000:
+                    break
+                batch.append(cards.pop(0))
+                chunk['size'] += size
+                chunk['items'] += 1
+            require(batch, 'Entry too long for browser review')
+            chunk['lines'] += [f'### {title} · {len(batch)}', *batch]
+    require(sum(c['items'] for c in chunks) == len(events) and len(chunks) <= 16, 'Unexpected size')
+    chunks[-1]['lines'] += ['---', f'### Editorial decision · {len(events)} changes', decision]
+    parts = []
+    for i, chunk in enumerate(chunks, 1):
+        label = f"Part {i} of {len(chunks)} · {chunk['items']} items"
+        body = '\n\n'.join(chunk['lines'])
+        if i < len(chunks):
+            body += f'\n\n**End of part {i}. Continue below to part {i+1}.**'
+        parts.append(f'## {label}\n\n{body}')
+    return parts
+
+
+def panel(status, events, link):
+    return '\n\n'.join(panel_parts(status, events, link))
