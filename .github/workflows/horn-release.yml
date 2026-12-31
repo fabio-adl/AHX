@@ -1,0 +1,72 @@
+name: Release reviewed Horn edition
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Select publish only after a private editorial review
+        required: true
+        type: choice
+        options: [check, publish]
+        default: check
+      approval:
+        description: For publish only, paste the code from approval.txt
+        type: string
+        required: false
+
+permissions: {}
+concurrency: horn-editorial-release
+
+jobs:
+  verify:
+    if: github.repository == 'fabio-adl/AHX' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pages: ${{ steps.check.outputs.pages }}
+      approved: ${{ steps.check.outputs.approved }}
+    steps:
+      - name: Read both public revisions
+        run: git clone --quiet --no-tags --depth=1 --no-single-branch --branch main https://github.com/fabio-adl/AHX.git explorer
+      - name: Verify the exact edition without publishing previews or source text
+        id: check
+        env:
+          HORN_MODE: ${{ inputs.mode }}
+          APPROVAL: ${{ inputs.approval }}
+        run: bash explorer/tools/run-horn-check.sh
+      - name: Transfer only the approved public data
+        if: inputs.mode == 'publish' && steps.check.outputs.approved == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: accepted-${{ github.run_attempt }}
+          path: |
+            handoff/records.js
+            handoff/baseline.json
+          if-no-files-found: error
+          retention-days: 1
+  release:
+    if: inputs.mode == 'publish' && needs.verify.outputs.approved == 'true'
+    needs: verify
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the unchanged public revision
+        run: git clone --quiet --no-tags --depth=1 --no-single-branch --branch main https://github.com/fabio-adl/AHX.git explorer
+      - name: Receive approved files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: accepted-${{ github.run_attempt }}
+          path: handoff
+      - name: Update main and Pages together
+        working-directory: explorer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HORN_MODE: ${{ inputs.mode }}
+          REVIEWED_PAGES: ${{ needs.verify.outputs.pages }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          gh auth setup-git
+          bash tools/publish-horn.sh
