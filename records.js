@@ -1867,6 +1867,486 @@ const records = {
     "credit": "Leona Glidden Running, “From All the World, Into All the World,” Focus 20, no. 3, p. 34, Doctoral Programs.",
     "context": "Running distinguishes the board’s authorization in 1973 from preliminary accreditation in 1974. The first Doctor of Theology degree followed in 1978. Compare Horn’s entry for February 15, 1974, volume XVI, and his recollection on July 8, 1976, volume XVIII.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Focus_AU/1984/1984-03.pdf#page=34"
+  },
+  "africa77": {
+    "title": "Africa in the Bible",
+    "type": "Publication",
+    "date": "March 24, 1977",
+    "credit": "R. W. Taylor, Review and Herald, p. 4.",
+    "context": "Read Taylor’s description of Solomon’s navy. His suggestion that Tarshish might have been in Africa prompted a letter from California.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355172/advent-review-and-sabbath-herald-march-24-1977",
+    "image": ""
+  },
+  "tarshish": {
+    "title": "A letter from Pleasant Hill",
+    "type": "Publication",
+    "date": "May 12, 1977",
+    "credit": "Siegfried H. Horn, “Africa in the Bible,” Review and Herald, pp. 3, 12. Detail on p. 12.",
+    "context": "Horn favored Tartessus in Spain. He distinguished the name of a type of ship from the destination of any particular voyage and referred readers to the SDA Bible Dictionary.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355179/advent-review-and-sabbath-herald-may-12-1977",
+    "image": ""
+  },
+  "ophir": {
+    "title": "Where were King Solomon’s gold mines?",
+    "type": "Publication",
+    "date": "July 6, 1978",
+    "credit": "Siegfried H. Horn, Adventist Review, p. 6.",
+    "context": "Horn asked how far ships could travel, how much gold could be moved and what evidence mining left behind. He proposed a site in Saudi Arabia as a possibility for Ophir.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355239/adventist-review-july-6-1978",
+    "image": ""
+  },
+  "balaam": {
+    "title": "Oracles of Balaam discovered",
+    "type": "Publication",
+    "date": "October 5, 1978",
+    "credit": "Siegfried H. Horn, Adventist Review, p. 4.",
+    "context": "Look for the interval between the discovery of inscribed plaster at Deir Alla in 1967 and the publication of a scholarly edition in 1976. Horn explained how editors reconstructed the fragments.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355252/adventist-review-october-5-1978",
+    "image": ""
+  },
+  "invitation78": {
+    "title": "A lecture planned at Andrews",
+    "type": "Publication",
+    "date": "October 3, 1978",
+    "credit": "Lake Union Herald, Andrews University news, p. 6.",
+    "context": "The advance notice announces a lecture by Horn at Pioneer Memorial Church. The report after the event records a change of plans.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-347687/lake-union-herald-october-3-1978",
+    "image": ""
+  },
+  "naming": {
+    "title": "A museum named for Siegfried Horn",
+    "type": "Publication",
+    "date": "November 7, 1978",
+    "credit": "Ray Minner, Andrews University news, Lake Union Herald, p. 6.",
+    "context": "In the dedication photograph, Jeanne Horn stands second from the left, between Joseph Smoot and Mary Jane Mitchell. She represented her husband at the October 22 ceremony.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-347692/lake-union-herald-november-7-1978",
+    "image": ""
+  },
+  "cross": {
+    "title": "Archeology illuminates crucifixion methods",
+    "type": "Publication",
+    "date": "April 12, 1979",
+    "credit": "Siegfried H. Horn, Adventist Review, p. 4.",
+    "context": "The caption identifies the illustration as an artist’s reconstruction based on a burial discovered near Jerusalem in 1968. It shows one interpretation of the evidence at the time.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355279/adventist-review-april-12-1979",
+    "image": ""
+  },
+  "update80": {
+    "title": "What is new in Biblical archeology?",
+    "type": "Publication",
+    "date": "April 1980",
+    "credit": "Siegfried H. Horn, Ministry supplement, p. 16A. See also p. 16U.",
+    "context": "Horn began with talks he gave in 1952. Further into the supplement a guide to study tools mentions the revised Bible Dictionary. The letters after the page numbers are part of the pagination.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-375920/ministry-april-1-1980",
+    "image": ""
+  },
+  "display81": {
+    "title": "Tell Heshbon on display",
+    "type": "Publication",
+    "date": "June 18, 1981",
+    "credit": "Adventist Review, Andrews University news, p. 22.",
+    "context": "An April exhibition brought nearly a hundred finds together. Some had come from Jordan especially for the show. The newspaper describes an exhibition that had already taken place.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355398/adventist-review-june-18-1981",
+    "image": ""
+  },
+  "scholar82": {
+    "title": "Tischendorf and the New Testament",
+    "type": "Publication",
+    "date": "March 1982",
+    "credit": "Siegfried H. Horn, Ministry, pp. 26–28. Portrait of Konstantin von Tischendorf.",
+    "context": "Horn introduces a scholar who sought early manuscript witnesses to the New Testament. His account follows the search through libraries and monasteries.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-375943/ministry-march-1-1982",
+    "image": ""
+  },
+  "column": {
+    "title": "It’s our tenth anniversary!",
+    "type": "Publication",
+    "date": "January 1983",
+    "credit": "Lawrence T. Geraty, Ministry, p. 27.",
+    "context": "Geraty recalled how Horn first directed a regular section devoted to archaeology and science in 1973. By January 1974 Geraty had taken responsibility for the feature.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-375953/ministry-january-1-1983",
+    "image": ""
+  },
+  "guests": {
+    "title": "Travel and study with the Horn Museum",
+    "type": "Publication",
+    "date": "May 1985",
+    "credit": "Andrews University Institute of Archaeology, Ministry, p. 30.",
+    "context": "The left column advertises a campus conference for July 8–11. The right offers a tour led by Lawrence Geraty. Horn appears among the conference guests.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-375981/ministry-may-1-1985",
+    "image": ""
+  },
+  "seminars": {
+    "title": "Seminars with Horn in Jerusalem",
+    "type": "Publication",
+    "date": "October 1986",
+    "credit": "Ministry, p. 30. Biblical Research Institute advertisement.",
+    "context": "The notice offers four weeks in Jerusalem. It names Horn as director and William Shea for the August session. The fee covered lodging and excursions as well as instruction.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-375998/ministry-october-1-1986",
+    "image": ""
+  },
+  "classroom": {
+    "title": "Rooms for a class in Jerusalem",
+    "type": "Publication",
+    "date": "February 1987",
+    "credit": "Ministry, pp. 21–22. Detail from p. 22.",
+    "context": "Read the description of the renovated building. The lecturer had an apartment and students shared rooms. A group of at most twenty-five could divide its time between lectures and visits.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-376002/ministry-february-1-1987",
+    "image": ""
+  },
+  "portrait87": {
+    "title": "Survivor in the Review",
+    "type": "Publication",
+    "date": "February 12, 1987",
+    "credit": "Advertisement for Joyce Rochat’s biography of Horn, Adventist Review, p. 25.",
+    "context": "The cover shows Horn behind wire. The advertisement foregrounds the prison years. A reader could order through an Adventist Book Center or Andrews University Press.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355698/adventist-review-february-12-1987",
+    "image": ""
+  },
+  "textual": {
+    "title": "The Old Testament text in antiquity",
+    "type": "Publication",
+    "date": "November 1987",
+    "credit": "Siegfried H. Horn, Ministry, pp. 4–8.",
+    "context": "Horn recalled his surprise as a student learning how late the surviving Hebrew manuscripts were. Discoveries near the Dead Sea gave him much earlier witnesses to compare.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-376011/ministry-november-1-1987",
+    "image": ""
+  },
+  "response88": {
+    "title": "Readers respond to Horn",
+    "type": "Publication",
+    "date": "May 1988",
+    "credit": "Ministry, “Rabbi Akiba,” p. 2, and book notices, pp. 29–30.",
+    "context": "A letter responds to the November 1987 article. The same issue reviews Joyce Rochat’s biography and lists Promise Deferred among recently noted books.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-376017/ministry-may-1-1988",
+    "image": ""
+  },
+  "reopen": {
+    "title": "Horn Archaeological Museum reopens",
+    "type": "Publication",
+    "date": "December 1988",
+    "credit": "Lake Union Herald, Andrews University news, p. 21.",
+    "context": "The photograph places Horn on the right with Neal C. Wilson. The museum had closed for remodeling in the summer of 1987. The paper dates its reopening to October 29, 1988.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-347953/lake-union-herald-december-1-1988",
+    "image": ""
+  },
+  "recall": {
+    "title": "A taxi along the Gulf of Suez",
+    "type": "Publication",
+    "date": "August 9, 1990",
+    "credit": "William H. Shea, reply to “Red Sea Crossing,” Adventist Review, p. 2.",
+    "context": "Responding to a question about the Exodus, Shea recalled going west from Suez with Horn and a group. He described what they could see from a taxi. He gave no year for the trip.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355885/adventist-review-august-9-1990",
+    "image": ""
+  },
+  "placejob": {
+    "title": "Putting Job in His Place",
+    "type": "Publication",
+    "date": "November 28, 1991",
+    "credit": "Kit Watts, Adventist Review, p. 4.",
+    "context": "Watts asked where Job belongs in a Bible arranged by date. She pointed to Edwin Thiele and Siegfried Horn as two authorities who could disagree over chronology.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355953/adventist-review-november-28-1991",
+    "image": ""
+  },
+  "merling92": {
+    "title": "House of Treasure",
+    "type": "Publication",
+    "date": "January 16, 1992",
+    "credit": "David Merling, Adventist Review, pp. 12–14. Photographs by David B. Sherwin.",
+    "context": "Merling takes readers through the displays. On page 14 he traces the collection from the classroom to the museum and explains how hundreds of objects came to Michigan from Heshbon.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-355960/adventist-review-january-16-1992",
+    "image": ""
+  },
+  "graduates": {
+    "title": "Andrews awards 620 degrees",
+    "type": "Publication",
+    "date": "July 1992",
+    "credit": "Lake Union Herald, “AU Awards 620 Degrees,” p. 16.",
+    "context": "The report distinguishes two honorary degrees from the degrees earned by the graduating class. Horn received a Doctor of Humane Letters.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-347996/lake-union-herald-july-1-1992",
+    "image": ""
+  },
+  "bearings": {
+    "title": "Adventists and Israel at the crossroads of the world",
+    "type": "Publication",
+    "date": "January 28, 1993",
+    "credit": "William G. Johnsson, “Where Jesus Walked,” part 3, Adventist Review, pp. 17–19.",
+    "context": "On page 19 Johnsson identifies Horn as the Jerusalem Study Centre’s first field director. His description of later courses helps explain how the use of the building changed.",
+    "url": "",
+    "issue": "https://adventistdigitallibrary.org/adl-356014/adventist-review-january-28-1993",
+    "image": ""
+  },
+  "ports": {
+    "title": "Africa in the Bible",
+    "type": "Diary",
+    "date": "May 12, 1977",
+    "credit": "Siegfried H. Horn, My Diary, vol. XIX, p. 253. Center for Adventist Research, Andrews University.",
+    "context": "The first item under articles is a letter. A note in parentheses tell us how to find Horn in a weekly whose contents page might pass him by.",
+    "url": "",
+    "research": "ports",
+    "image": ""
+  },
+  "mines": {
+    "title": "Solomon and Balaam in the same list",
+    "type": "Diary",
+    "date": "July 6, 1978",
+    "credit": "Siegfried H. Horn, My Diary, vol. XX, p. 292. Center for Adventist Research, Andrews University.",
+    "context": "Read down the right margin. The July article on Solomon is followed by two October listings for a single title about Balaam, one marked monthly.",
+    "url": "",
+    "research": "mines",
+    "image": ""
+  },
+  "addresses": {
+    "title": "The museum speeches",
+    "type": "Diary",
+    "date": "October 22, 1978",
+    "credit": "Siegfried H. Horn, My Diary, vol. XX, p. 293. Center for Adventist Research, Andrews University.",
+    "context": "An appendix preserves addresses delivered when Andrews named the museum. Its first speaker was David H. Bauer. Having the speeches in his diary did not mean Horn was in the room.",
+    "url": "",
+    "research": "addresses",
+    "image": ""
+  },
+  "handbook": {
+    "title": "A dictionary in numbers",
+    "type": "Diary",
+    "date": "1979",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXI, p. 227. Center for Adventist Research, Andrews University.",
+    "context": "Horn gave the revised edition a line for its size and contents. His count includes 1,229 numbered pages, 534 figures and 22 maps.",
+    "url": "",
+    "research": "handbook",
+    "image": ""
+  },
+  "heel": {
+    "title": "A burial near Jerusalem",
+    "type": "Diary",
+    "date": "April 12, 1979",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXI, p. 227. Center for Adventist Research, Andrews University.",
+    "context": "A spring book review on crucifixion and an article for a church weekly appear on the same list. Follow the April date in the right column to find the illustrated article.",
+    "url": "",
+    "research": "heel",
+    "image": ""
+  },
+  "supplement": {
+    "title": "A question for Ministry",
+    "type": "Diary",
+    "date": "April 1980",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXII, p. 275. Center for Adventist Research, Andrews University.",
+    "context": "The line for April gives little indication of the scale of the publication. The article opened a separately paginated supplement for ministers.",
+    "url": "",
+    "research": "supplement",
+    "image": ""
+  },
+  "showcase": {
+    "title": "An underlined museum name",
+    "type": "Diary",
+    "date": "June 18, 1981",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIII, p. 209. Center for Adventist Research, Andrews University.",
+    "context": "An underline picks out Horn’s name on a press cutting about the museum. Beneath the type, a handwritten line records the magazine and issue date.",
+    "url": "",
+    "research": "showcase",
+    "image": ""
+  },
+  "register81": {
+    "title": "Two calendars in the August issue",
+    "type": "Diary",
+    "date": "August 1981",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIII, p. 254. Center for Adventist Research, Andrews University.",
+    "context": "Near the foot of the list Horn abbreviated the biblical reference in his title. The article returns to a problem he had worked on with Lynn Wood nearly three decades earlier.",
+    "url": "",
+    "research": "register81",
+    "image": ""
+  },
+  "desert": {
+    "title": "A scholar in search of manuscripts",
+    "type": "Diary",
+    "date": "March 1982",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIV, p. 408. Center for Adventist Research, Andrews University.",
+    "context": "The title about Tischendorf sits between book reviews and a note on teaching. At the top of the same page Horn listed his booklet on Heshbon.",
+    "url": "",
+    "research": "desert",
+    "image": ""
+  },
+  "mesha": {
+    "title": "A chapter about the Moabite Stone",
+    "type": "Diary",
+    "date": "1983",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXV, p. 397. Center for Adventist Research, Andrews University.",
+    "context": "Three reviews precede a contribution to a volume honoring David Noel Freedman. Horn’s chapter on the discovery of the Moabite Stone occupies pages 497–505.",
+    "url": "",
+    "research": "mesha",
+    "image": ""
+  },
+  "proof84": {
+    "title": "A new title on the last day of the year",
+    "type": "Diary",
+    "date": "December 31, 1984",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXVI, p. 306. Loma Linda University scan.",
+    "context": "Horn recorded the title of the revised book while working through editorial changes and picture captions. At the end of 1984 publication still lay ahead.",
+    "url": "",
+    "research": "proof84",
+    "image": ""
+  },
+  "course": {
+    "title": "Back in a classroom at Andrews",
+    "type": "Diary",
+    "date": "July 8, 1985",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXVII, pp. 250–251. Center for Adventist Research, Andrews University.",
+    "context": "The journey to Berrien Springs runs across the page break. The heading on the right introduces the conference. Horn recorded hearing William Shea on Ebla.",
+    "url": "",
+    "research": "course",
+    "image": ""
+  },
+  "generation": {
+    "title": "A generation on sixty-eight pages",
+    "type": "Diary",
+    "date": "1985",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXVII, p. 345. Center for Adventist Research, Andrews University.",
+    "context": "The book appears under the title entered the previous December. Horn recorded the Biblical Archaeology Society as publisher and counted 68 pages after the preliminary leaves.",
+    "url": "",
+    "research": "generation",
+    "image": ""
+  },
+  "jerusalem86": {
+    "title": "Six months in the heading",
+    "type": "Diary",
+    "date": "December 14, 1986",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXVIII, p. 255. Loma Linda University scan.",
+    "context": "The heading describes the teaching commitment as Horn understood it on departure. Students consulting the advertisement saw a different measure of time.",
+    "url": "",
+    "research": "jerusalem86",
+    "image": ""
+  },
+  "walks": {
+    "title": "Ten walks around Jerusalem",
+    "type": "Diary",
+    "date": "February 1987",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIX, pp. 29–30. Loma Linda University scan.",
+    "context": "Horn separated the short walks from museum visits and longer excursions. Included here are the Old City, the Mount of Olives and the tunnel associated with Hezekiah. The dates run from January 7 to February 1.",
+    "url": "",
+    "research": "walks",
+    "image": ""
+  },
+  "ledger87": {
+    "title": "Two views of Warren’s Shaft",
+    "type": "Diary",
+    "date": "February 1987",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIX, pp. 32–33. Loma Linda University scan.",
+    "context": "Follow the numbers from the profile at left to the plan at right. Horn keyed the vertical shaft as 9 and the Gihon Spring as 12. The drawings record his understanding of the system in 1987.",
+    "url": "",
+    "research": "ledger87",
+    "image": ""
+  },
+  "volume87": {
+    "title": "A biography travels to Jerusalem",
+    "type": "Diary",
+    "date": "March 1987",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXIX, opening opposite p. 47. Loma Linda University scan.",
+    "context": "A copy of the February advertisement reached Horn by letter. In the bound volume the page is turned sideways. The accompanying note identifies the Review issue.",
+    "url": "",
+    "research": "volume87",
+    "image": ""
+  },
+  "program": {
+    "title": "A place on the program",
+    "type": "Diary",
+    "date": "October 29, 1988",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXX, program following p. 181, scan 103. Loma Linda University scan.",
+    "context": "Three talks considered the museum’s place in archaeology, the university and the church. Horn’s name appears further down, immediately after the heading for the dedication.",
+    "url": "",
+    "research": "program",
+    "image": ""
+  },
+  "tour89": {
+    "title": "How Horn counted his tours",
+    "type": "Diary",
+    "date": "March 1, 1989",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXI, pp. 20–22. Loma Linda University scan.",
+    "context": "Writing in Amman, Horn counted 31 journeys to the wider biblical world. He counted eight tours he directed or helped teach, excluding travel connected with the 1987 and 1988 seminars.",
+    "url": "",
+    "research": "tour89",
+    "image": ""
+  },
+  "nebo": {
+    "title": "Four stops from Amman",
+    "type": "Diary",
+    "date": "March 1, 1989",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXI, pp. 26–27. Loma Linda University scan.",
+    "context": "Heshbon heads the list, followed by Mount Nebo, Madaba and Jerash. Horn was returning to a site where he had led the first excavation season in 1968.",
+    "url": "",
+    "research": "nebo",
+    "image": ""
+  },
+  "sites89": {
+    "title": "By car and bus in Israel and Jordan",
+    "type": "Diary",
+    "date": "March 13, 1989",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXI, map facing p. 42. Loma Linda University scan.",
+    "context": "Follow the routes on either side of the Dead Sea. Horn placed this map beside his account of leaving Jerusalem for Cairo. The southern edge leaves the Egyptian leg for the next pages.",
+    "url": "",
+    "research": "sites89",
+    "image": ""
+  },
+  "cairo": {
+    "title": "From Mount Sinai to Cairo",
+    "type": "Diary",
+    "date": "March 15, 1989",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXI, pp. 46–49. Loma Linda University scan.",
+    "context": "The previous day Horn had recorded crossing under the Suez Canal by bus on the way to St. Catherine’s. This heading reverses the direction of travel.",
+    "url": "",
+    "research": "cairo",
+    "image": ""
+  },
+  "giants": {
+    "title": "A sentence clipped at Weimar",
+    "type": "Diary",
+    "date": "December 11, 1991",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXIII, pp. 291–292. Loma Linda University scan.",
+    "context": "The entry begins by identifying the November 28 Review. Across the page turn Horn saved a single sentence naming him alongside Edwin Thiele.",
+    "url": "",
+    "research": "giants",
+    "image": ""
+  },
+  "degree": {
+    "title": "The printed citation at commencement",
+    "type": "Diary",
+    "date": "June 7, 1992",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXIV, pp. 104–105. Loma Linda University scan.",
+    "context": "Opposite his entry for Sunday in Berrien Springs, Horn kept the citation for an honorary doctorate. The official wording describes him as a candidate for the degree.",
+    "url": "",
+    "research": "degree",
+    "image": ""
+  },
+  "seas": {
+    "title": "Around Cape Horn",
+    "type": "Diary",
+    "date": "September 30, 1992",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXXIV, pp. 171–173, 264. Loma Linda University scan.",
+    "context": "The pen line loops round the islands at the tip of South America. The dated entry describes seeing the cape from every side. At year’s end Horn counted 54 days on the cruise.",
+    "url": "",
+    "research": "seas",
+    "image": ""
   }
 };
 
@@ -2669,7 +3149,8 @@ const stories = {
     ],
     "people": [
       "geraty",
-      "horn"
+      "horn",
+      "rochat87"
     ]
   },
   "islands": {
@@ -2702,6 +3183,173 @@ const stories = {
       "horn",
       "geraty"
     ]
+  },
+  "waypoints": {
+    "title": "A classroom on foot",
+    "tag": "Travel and teaching",
+    "year": "1986–1992",
+    "desc": "Ten walks in Jerusalem, one publisher’s tour and a passage around Cape Horn. Follow the routes Horn drew and the distinctions he made between journeys.",
+    "body": [
+      "The October 1986 issue of Ministry invited readers to live in Jerusalem for four weeks. In December, on the way there, Horn gave his diary section a heading that promised six months of teaching. The length of the course for a student was only part of the lecturer’s commitment.",
+      "~jerusalem86,seminars,bearings",
+      "@A month in Jerusalem",
+      "In his summary of the first seminar, January 6 to February 2, 1987, Horn counted 27 class periods. He briefed students before outings, taught geography and introduced the rulers whose buildings they would see. He kept three lists for the time they spent outside.",
+      "~walks,classroom",
+      "On a walk between sessions he found that visitors could get down to the top of Warren’s Shaft. The slope of the stepped tunnel surprised him. His drawing preserves what a plan alone makes difficult to see.",
+      "~ledger87,classroom",
+      "In 1976 the Lake Union Herald had described Joyce Rochat at work, interviewing Horn at Heshbon and reading his diaries. More than ten years later, news from home arrived by letter. A correspondent sent Horn a copy of an advertisement for the finished biography. The man taking students through the Old City saw himself presented to readers in America as a prisoner behind wire.",
+      "~biographer,volume87,portrait87",
+      "@Three passengers and a guide",
+      "Lawrence Geraty’s biography lists a final Bible lands tour in 1981. In Amman on March 1, 1989, Horn opened another section under the heading of a Bible lands tour. He explained what he counted. He had traveled to the wider region 31 times. On eight tours he had served as director or lecturer. He explicitly set aside trips connected with the seminars of 1987 and 1988.",
+      "This time the Review and Herald publishing house had a small party for him to lead. A writer, an editor and an artist needed to see the places they would describe or illustrate. A publisher’s working trip could take the same roads as a class.",
+      "~bio,tour89",
+      "~nebo,sites89,cairo",
+      "In 1990 William Shea answered a reader’s question about the Exodus with a memory of driving along the Gulf of Suez with Horn. What he could see from a taxi became evidence in his argument. The printed letter gives no year. Horn’s dated entry for March 1989 describes crossing under the canal by bus. Shea may have been remembering an entirely different trip.",
+      "~cairo,recall",
+      "@At sea",
+      "In August 1990, off the coast of Ecuador, the question was how much of a rocky trail Horn could manage. Two years later a different kind of record survives. A line in ink curves around the southern tip of South America. On September 30 he had seen Cape Horn from every side.",
+      "~seas,journal"
+    ],
+    "refs": [
+      "bio",
+      "ledger87",
+      "sites89",
+      "seas",
+      "journal",
+      "jerusalem86",
+      "seminars",
+      "classroom",
+      "bearings",
+      "walks",
+      "volume87",
+      "portrait87",
+      "biographer",
+      "response88",
+      "tour89",
+      "nebo",
+      "merling92",
+      "display81",
+      "cairo",
+      "recall",
+      "graduates"
+    ],
+    "people": [
+      "horn",
+      "kirkwood",
+      "andrews",
+      "rochat87"
+    ],
+    "img": "journal"
+  },
+  "workroom": {
+    "title": "What counted as a publication?",
+    "tag": "Publications",
+    "year": "1977–1991",
+    "desc": "A letter from California, a book with 22 maps and a note on a stone from Moab all earned a place in Horn’s annual lists.",
+    "body": [
+      "In May 1977 an Adventist reader looking for Siegfried Horn could easily have missed him. The letters began on page 3. His signature appeared nine pages later, above the name of his new home in Pleasant Hill, California.",
+      "The clue is in a list Horn made at the back of his diary. Beside a title about Africa he wrote down the kind of contribution he had made. He was answering another author, R. W. Taylor, who had suggested that a port visited by Solomon’s fleet might have been in Africa.",
+      "~ports,africa77,tarshish",
+      "@What can a ship’s name tell us?",
+      "Horn thought Tarshish was in Spain. But a ship capable of the voyage there could sail elsewhere. He sent readers to the entry on Tarshish in the Bible Dictionary. The next year he tackled another problem in Solomon’s geography. Where had the gold come from? This time he weighed evidence from an Arabian mining site.",
+      "In October he turned to words written on plaster in the Jordan Valley. The excavators had found the pieces in 1967. It took until 1976 for a scholarly edition to appear. The date in Horn’s list marks a third moment, when he explained the find to readers of the Review.",
+      "~mines,ophir,balaam",
+      "@The book behind a letter",
+      "The dictionary Horn recommended was itself changing. He listed the revised edition in 1979 and a corrected second printing in 1981. A reader who opened the April 1980 supplement to Ministry could find him twice. He wrote the opening survey of archaeology. Later in the supplement, a guide to study tools recommended his dictionary.",
+      "~handbook,update80,register81",
+      "In the next two years he explained how to compare dates on Egyptian papyri and how a scholar tracked down early copies of the New Testament. A third project followed the discovery of the Moabite Stone. The first two went to ministers. The third appeared as a chapter in a book honoring a fellow scholar.",
+      "~papyri,desert,mesha",
+      "@A title before a book",
+      "On the last day of 1984 Horn entered a title in his diary as he reviewed changes and picture captions. The project had started as a survey of thirty years of archaeology. In the next volume the title reappears with a publisher, a page count and a price.",
+      "~proof84,generation",
+      "In November 1987 he began an essay on the Hebrew Bible with a memory of being a student. How could anyone be sure what the ancient text said if the surviving copies were so much later? By the time he wrote, the scrolls found near the Dead Sea had changed the evidence available. The following May a reader wrote back about Rabbi Akiba.",
+      "~textual,response88",
+      "In December 1991 the roles reversed. At Weimar, catching up on his reading, Horn cut a sentence out of Kit Watts’s editorial about arranging the Bible in chronological order. The sentence gave him and Edwin Thiele a compliment. It also said they sometimes disagreed.",
+      "~giants,placejob"
+    ],
+    "refs": [
+      "bio",
+      "ports",
+      "handbook",
+      "proof84",
+      "giants",
+      "papyri",
+      "tarshish",
+      "africa77",
+      "mines",
+      "ophir",
+      "balaam",
+      "update80",
+      "heel",
+      "cross",
+      "supplement",
+      "column",
+      "register81",
+      "desert",
+      "scholar82",
+      "textual",
+      "response88",
+      "mesha",
+      "generation",
+      "guests",
+      "placejob"
+    ],
+    "people": [
+      "horn",
+      "geraty",
+      "wood",
+      "watts91"
+    ],
+    "img": "writing"
+  },
+  "returning": {
+    "title": "The guest who missed the ceremony",
+    "tag": "Museum life",
+    "year": "1978–1993",
+    "desc": "Jeanne Horn stood in for her husband when the museum took his name. A decade later the program gave him a speaking part.",
+    "body": [
+      "Horn’s diary preserves the speeches from a ceremony he missed. Dated October 22, 1978, the first page of the appendix introduces a series of addresses at the opening of the museum that bore his name. An earlier announcement had even promised a lecture by Horn.",
+      "Look at the group in the Lake Union Herald. Jeanne Kirkwood Horn is second from the left. The report explains that her husband had been hospitalized on the way to Michigan. She represented him. The speeches made their way into his diary.",
+      "~addresses,invitation78,naming",
+      "@What could a visitor see?",
+      "In April 1981 the museum assembled nearly a hundred finds for a show about three thousand years of life at Heshbon. A June report made its way into the diary. One underline singles out the name of the museum. At the bottom of the cutting Horn supplied the date a future reader would need to find the issue.",
+      "~showcase,display81",
+      "The museum also gave its name to a travel and study program. A notice in May 1985 listed Horn among the guests for a campus conference. In July his diary places him back in Berrien Springs, listening to William Shea talk about Ebla. Lawrence Geraty, who had taken over the archaeology feature in Ministry, was to lead the tour that followed.",
+      "~course,guests,column",
+      "@Ten years later",
+      "The galleries closed for remodeling in 1987. When visitors returned on October 29, 1988, the printed program assigned three speakers the task of explaining what the museum meant to different audiences. Then came the words of dedication. Horn would deliver them himself.",
+      "~program,reopen,naming",
+      "In January 1992 curator David Merling guided readers through the displays in the Adventist Review. His story turned on a practical problem. When the expedition received permission to bring 306 objects back from Heshbon, where could the university put them?",
+      "Five months later Horn returned to campus. Across from his account of commencement he saved the university’s printed description of his career. It called him a candidate. The July newspaper told its readers that the degree had been awarded.",
+      "~merling92,degree,graduates",
+      "In October 1993 a magazine brought the excavation back to him once more. In Larry Herr’s photographs he recognized the pool at Heshbon. The Adventist Review’s December obituary would give the broad outlines of his career. The diary ends with Horn still looking closely at the work of another archaeologist.",
+      "~mail,obituary"
+    ],
+    "refs": [
+      "addresses",
+      "program",
+      "naming",
+      "reopen",
+      "bio",
+      "mail",
+      "obituary",
+      "invitation78",
+      "showcase",
+      "display81",
+      "merling92",
+      "course",
+      "guests",
+      "degree",
+      "graduates"
+    ],
+    "people": [
+      "horn",
+      "kirkwood",
+      "geraty",
+      "museum",
+      "andrews"
+    ],
+    "img": "obituary"
   }
 };
 
@@ -2849,6 +3497,24 @@ const people = {
     "Photographer",
     "Nitowski’s photographs appear on the two plates of inscribed pottery in the spring 1975 issue of Seminary Studies. Plate II includes the piece Horn drew on August 8, 1973.",
     "greek"
+  ],
+  "kirkwood": [
+    "Jeanne Kirkwood Horn",
+    "Travel companion",
+    "Jeanne Kirkwood married Horn in 1976. She represented him at the museum naming in 1978 and joined him in Jerusalem for the first seminar. She died in September 1988.",
+    "bio"
+  ],
+  "watts91": [
+    "Kit Watts",
+    "Editor",
+    "In 1991 Watts used differences between Horn and Edwin Thiele to explain the choices behind chronological editions of the Bible. Horn clipped her sentence.",
+    "placejob"
+  ],
+  "rochat87": [
+    "Joyce Rochat",
+    "Biographer",
+    "Her account of Horn’s life appeared as Survivor. The advertisement reached its subject while he was teaching in Jerusalem.",
+    "portrait87"
   ]
 };
 
@@ -3029,7 +3695,55 @@ const hornRecords = [
   "fifth",
   "planning",
   "doctoral",
-  "record1919"
+  "record1919",
+  "africa77",
+  "tarshish",
+  "ophir",
+  "balaam",
+  "invitation78",
+  "naming",
+  "cross",
+  "update80",
+  "display81",
+  "scholar82",
+  "column",
+  "guests",
+  "seminars",
+  "classroom",
+  "portrait87",
+  "textual",
+  "response88",
+  "reopen",
+  "recall",
+  "placejob",
+  "merling92",
+  "graduates",
+  "bearings",
+  "ports",
+  "mines",
+  "addresses",
+  "handbook",
+  "heel",
+  "supplement",
+  "showcase",
+  "register81",
+  "desert",
+  "mesha",
+  "proof84",
+  "course",
+  "generation",
+  "jerusalem86",
+  "walks",
+  "ledger87",
+  "volume87",
+  "program",
+  "tour89",
+  "nebo",
+  "sites89",
+  "cairo",
+  "giants",
+  "degree",
+  "seas"
 ];
 
 // Year, title, event, context, source, story and suggested illustration.
@@ -3386,13 +4100,31 @@ const hornTimeline = [
     "lastdig"
   ],
   [
+    "1977",
+    "A letter from California",
+    "Horn questioned a proposed location for Tarshish in a letter to the Review.",
+    "The letter sent readers to the Bible Dictionary. Horn was revising that same work.",
+    "tarshish",
+    "workroom",
+    "ports"
+  ],
+  [
     "1978",
     "A museum takes his name",
     "Two years after his retirement, the university named its archaeological museum for Horn.",
     "Students could examine artifacts and written records in Michigan. A photograph on the cover of a 1973 church paper shows the collection in use.",
-    "bio",
+    "naming",
     "cabinet",
     "portrait"
+  ],
+  [
+    "1979",
+    "A revised dictionary",
+    "Horn counted 534 figures and 22 maps in the new edition.",
+    "A 1980 guide in Ministry would recommend it to ministers preparing to preach.",
+    "handbook",
+    "workroom",
+    "handbook"
   ],
   [
     "1980",
@@ -3431,6 +4163,60 @@ const hornTimeline = [
     "letters"
   ],
   [
+    "1984",
+    "The title on the last day",
+    "On December 31 Horn was still checking editorial changes and captions for his survey of archaeology.",
+    "The next volume lists the published book under its new title.",
+    "proof84",
+    "workroom",
+    "proof84"
+  ],
+  [
+    "1985",
+    "A guest at Andrews",
+    "On July 8 Horn joined an archaeology conference in Berrien Springs.",
+    "The announcement also advertised a journey led by Lawrence Geraty.",
+    "guests",
+    "returning",
+    "course"
+  ],
+  [
+    "1986",
+    "A teaching post in Jerusalem",
+    "In December Horn set out to teach in Jerusalem.",
+    "The Biblical Research Institute had invited students to join him for four weeks at a time.",
+    "seminars",
+    "waypoints",
+    "jerusalem86"
+  ],
+  [
+    "1987",
+    "Walking the city",
+    "Ten short walks took the class to sites in and around Jerusalem.",
+    "The diagrams of Warren’s Shaft show what a change of viewpoint could reveal.",
+    "walks",
+    "waypoints",
+    "ledger87"
+  ],
+  [
+    "1988",
+    "The museum reopens",
+    "Horn returned to Andrews for the October 29 rededication.",
+    "The newspaper pictured him ten years after his wife had represented him at the naming.",
+    "reopen",
+    "returning",
+    "program"
+  ],
+  [
+    "1989",
+    "A tour for a publisher",
+    "In March Horn took a writer, an editor and an artist through Jordan, Israel and Egypt.",
+    "A hand-marked map faces the entry for the journey from Jerusalem to Cairo.",
+    "sites89",
+    "waypoints",
+    "sites89"
+  ],
+  [
     "1990",
     "Off the coast of Ecuador",
     "On August 18 Horn described turning back on a walk on San Cristóbal.",
@@ -3438,6 +4224,24 @@ const hornTimeline = [
     "journal",
     "islands",
     "journal"
+  ],
+  [
+    "1991",
+    "A sentence about chronology",
+    "At Weimar Horn saved a line from Kit Watts about two biblical chronologists.",
+    "The editorial asks how an editor should decide where Job belongs.",
+    "placejob",
+    "workroom",
+    "giants"
+  ],
+  [
+    "1992",
+    "An honorary doctorate",
+    "On June 7 Horn received an honorary degree at Andrews University.",
+    "The citation kept in his diary identifies the candidate. The July issue reports the conferral.",
+    "graduates",
+    "returning",
+    "degree"
   ],
   [
     "1993",
@@ -3525,7 +4329,8 @@ const readingPaths = {
       "hesban",
       "buckets",
       "dig",
-      "cabinet"
+      "cabinet",
+      "waypoints"
     ]
   },
   "faith": {
@@ -3546,8 +4351,21 @@ const readingPaths = {
       "print",
       "editor",
       "collection",
-      "lead"
+      "lead",
+      "workroom"
     ]
+  },
+  "retirement": {
+    "title": "After retirement",
+    "desc": "Follow Horn from his desk in California to Jerusalem and back to Andrews. Five stories draw on maps, letters and clippings from 1977 to 1993.",
+    "steps": [
+      "waypoints",
+      "workroom",
+      "returning",
+      "islands",
+      "record"
+    ],
+    "cover": "writing"
   }
 };
 
@@ -4277,5 +5095,325 @@ const pairings = {
     "intro": "The last diary entry begins with the mail. Two months later, a different magazine carried a portrait of Horn with news of his death.",
     "reading": "Keep the two magazines in view. Biblical Archaeology Review was the journal Horn received. His account leads from individual finds to a photograph of the excavation director. The Adventist Review notice starts with the man and compresses decades of work into a few sentences. Geraty’s longer tribute, published in February, restores the names of some of the people who carried that work forward.",
     "related": "calling"
+  },
+  "ports": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "tarshish",
+      "africa77"
+    ],
+    "kind": "Letter and reply",
+    "title": "A ship named for a port",
+    "intro": "What did the name of Solomon’s ships tell readers about their destination? Two writers gave different answers.",
+    "reading": "Begin with Taylor’s March article. Then turn to the May letters page. A reader’s response to the article precedes Horn’s letter, and the end of his argument is tucked away on page 12. His signature supplies the California address missing from the diary list.",
+    "related": "mines"
+  },
+  "mines": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "ophir",
+      "balaam"
+    ],
+    "kind": "Publication list",
+    "title": "Gold by sea, plaster by land",
+    "intro": "Two stories about identifying biblical places and people came to the same weekly in 1978.",
+    "reading": "Horn was weighing possibilities for the source of gold in July. In October he had a name to work with, preserved on fragments of wall plaster. The two October entries do not by themselves establish that he wrote two different articles.",
+    "related": "handbook"
+  },
+  "addresses": {
+    "topic": "Retirement",
+    "story": "returning",
+    "papers": [
+      "naming",
+      "invitation78"
+    ],
+    "kind": "Program and report",
+    "title": "Who stood in for Horn?",
+    "intro": "Horn preserved the speeches in his diary. The woman second from the left in the newspaper photograph attended in his place.",
+    "reading": "Compare the announcement before the dedication with the caption afterward. The notice anticipates Horn speaking. The report identifies Jeanne as his representative. Ten years later another photograph shows Horn at the museum himself.",
+    "related": "program"
+  },
+  "handbook": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "update80",
+      "papyri"
+    ],
+    "kind": "A later recommendation",
+    "title": "The dictionary on a minister’s desk",
+    "intro": "In 1979 Horn counted the figures and maps. In 1980 a practical guide told ministers when to reach for the book.",
+    "reading": "Turn from the opening of the April supplement to page 16U. The recommendation still cites 1960, then alerts readers to the revision. In the 1981 papyri article, the references point back to the revised edition.",
+    "related": "supplement"
+  },
+  "heel": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "cross"
+    ],
+    "kind": "Article and illustration",
+    "title": "Where does reconstruction begin?",
+    "intro": "The artist’s drawing on page 4 fills in details that could never have survived in a tomb.",
+    "reading": "Read the caption before looking at the pose. The find included a nail associated with the feet. The positions of the arms and upper body were choices in a reconstruction. The drawing preserves the proposal as readers saw it in 1979.",
+    "related": "supplement"
+  },
+  "supplement": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "update80",
+      "column"
+    ],
+    "kind": "A printed survey",
+    "title": "What had changed since 1952?",
+    "intro": "A short entry in the diary opens onto a survey that began with Horn’s own conference talks.",
+    "reading": "The opening page puts Horn’s early enthusiasm over the Dead Sea Scrolls in historical perspective. Three years later Geraty supplied the editorial history of the regular feature that kept these questions before ministers.",
+    "related": "register81"
+  },
+  "showcase": {
+    "topic": "Retirement",
+    "story": "returning",
+    "papers": [
+      "display81",
+      "merling92"
+    ],
+    "kind": "Clipping and original",
+    "title": "An exhibition in three lines of time",
+    "intro": "The show took place in April. The report appeared in June. The day Horn pasted it in remains open.",
+    "reading": "Find the Andrews heading in the last column of page 22. The cut edges preserve the complete short item and exclude the following note about a picnic. Underlining and a date made it a record of the museum.",
+    "related": "course"
+  },
+  "register81": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "papyri"
+    ],
+    "kind": "Research in print",
+    "title": "How one day acquired two dates",
+    "intro": "The August entry leads to a papyrus from an island in the Nile and a problem of biblical chronology.",
+    "reading": "Compare the double date on page 27 with Horn’s separate example of Kraeling 6. Converting dates depended on when the two calendars began the year. The brief list in the diary gives no hint of that problem.",
+    "related": "desert"
+  },
+  "desert": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "scholar82",
+      "textual",
+      "response88"
+    ],
+    "kind": "Two essays",
+    "title": "How old was the copy?",
+    "intro": "In 1982 Horn wrote about a collector of manuscripts. In 1987 he recalled his own first encounter with the problem of late copies.",
+    "reading": "The earlier article concerns the Greek New Testament. The second takes up the history of the Hebrew text. The question connecting them is the distance in time between a work and the copies available to a reader.",
+    "related": "mesha"
+  },
+  "mesha": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "column"
+    ],
+    "kind": "Parallel publications",
+    "title": "One year, two audiences",
+    "intro": "Horn wrote about a stone from Moab for fellow researchers. Geraty described what readers of Ministry needed from archaeologists.",
+    "reading": "The two texts had different purposes. The diary identifies a contribution to a scholarly tribute. Geraty’s anniversary account explains why the magazine condensed discoveries for working ministers. His column supplies context for Horn’s writing, without reviewing the chapter.",
+    "related": "proof84"
+  },
+  "proof84": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "update80"
+    ],
+    "kind": "Revising a survey",
+    "title": "How long does a survey of recent discoveries stay recent?",
+    "intro": "The survey Horn was revising had begun as the museum’s first occasional paper.",
+    "reading": "The 1980 supplement opens with Horn revisiting earlier lectures. In December 1984 he was revising a different publication, Biblical Archaeology After 30 Years. Follow the new title to the 1985 register to see the finished book.",
+    "related": "generation"
+  },
+  "generation": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "update80",
+      "guests"
+    ],
+    "kind": "Book and context",
+    "title": "Thirty years become a generation",
+    "intro": "In 1985 Horn listed the book he had still been correcting on the last day of 1984.",
+    "reading": "Compare the book title with the question over the 1980 article. Both publications explain how discoveries had changed the field. The May 1985 notice shows how a museum conference offered a similar survey to a live audience.",
+    "related": "giants"
+  },
+  "course": {
+    "topic": "Retirement",
+    "story": "returning",
+    "papers": [
+      "guests"
+    ],
+    "kind": "Announced and attended",
+    "title": "Which side of the advertisement was Horn on?",
+    "intro": "A conference in Michigan and a tour abroad shared a page under the name of the museum.",
+    "reading": "The names matter. Geraty was the advertised tour guide. Horn was among the campus guests. The date on the left matches the day his diary places him at Andrews.",
+    "related": "jerusalem86"
+  },
+  "jerusalem86": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "seminars",
+      "classroom",
+      "bearings"
+    ],
+    "kind": "An advertised course",
+    "title": "Four weeks or six months?",
+    "intro": "The heading Horn wrote en route and the advertisement addressed different travelers.",
+    "reading": "The advertisement gives dates for incoming groups. Horn’s heading gives a planned stay for the teacher. His first seminar summary gives yet another useful date, February 2, for the end of instruction as he counted it.",
+    "related": "walks"
+  },
+  "walks": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "classroom",
+      "seminars"
+    ],
+    "kind": "A course in practice",
+    "title": "Where did a class go after a lecture?",
+    "intro": "A magazine promised a combination of study and excursions. Horn’s list records where the class actually walked.",
+    "reading": "Find January 25 on the first list. Hezekiah’s Tunnel and the City of David were one outing. The three museum visits below were counted separately. Horn put the journeys that lasted a day or more on the next page.",
+    "related": "ledger87"
+  },
+  "ledger87": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "classroom"
+    ],
+    "kind": "Teaching context",
+    "title": "A tunnel in two dimensions",
+    "intro": "The same passage looks steep on the left and almost straight on the right.",
+    "reading": "Find number 6 in each view. The profile shows the descent. The plan locates the bend. These drawings were entered among the records of the seminars. The notice describes the teaching format but cannot tell us whether students saw these exact diagrams.",
+    "related": "volume87"
+  },
+  "volume87": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "portrait87",
+      "biographer",
+      "response88"
+    ],
+    "kind": "Copy and original",
+    "title": "The biography that arrived by letter",
+    "intro": "A copy of the Review advertisement for Survivor reached its subject in Jerusalem.",
+    "reading": "Match the angle of the book, the price and the ordering address. The diary copy has been turned for easier comparison. A year later Ministry carried a review. Those three records document promotion, receipt of an advertisement and critical reception.",
+    "related": "program"
+  },
+  "program": {
+    "topic": "Retirement",
+    "story": "returning",
+    "papers": [
+      "reopen",
+      "naming"
+    ],
+    "kind": "Two ceremonies",
+    "title": "Words of dedication",
+    "intro": "The 1988 program names the speaker. The magazine photograph places him at the event.",
+    "reading": "The program gives Neal C. Wilson the topic of the museum in the church and Horn the words of dedication. Find both men in the picture and then compare it with the group photographed in 1978.",
+    "related": "degree"
+  },
+  "tour89": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "seminars",
+      "bearings"
+    ],
+    "kind": "Counting journeys",
+    "title": "Why did Horn leave the seminars out?",
+    "intro": "In Amman he counted journeys, tours and teaching trips separately.",
+    "reading": "The advertisement invites students to settle in Jerusalem for a month. The three publishing staff traveling with Horn in 1989 were moving between countries. The notice explains the kind of course he excluded. The date and purpose of the later tour come from the diary.",
+    "related": "nebo"
+  },
+  "nebo": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "merling92",
+      "display81"
+    ],
+    "kind": "A return to Heshbon",
+    "title": "The hill and the display case",
+    "intro": "In 1989 the party stopped at Heshbon. In 1992 a curator described where hundreds of the excavated objects went.",
+    "reading": "The dated heading gives the order of stops. Read page 14 of the later report to trace the movement of objects in the opposite direction, from Jordan to Michigan. The 1981 clipping describes objects brought over for an exhibition.",
+    "related": "sites89"
+  },
+  "sites89": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "bearings",
+      "classroom"
+    ],
+    "kind": "Routes and institutions",
+    "title": "Where did the route converge?",
+    "intro": "Jerusalem appears as a point on the route through two countries. It had also been a base for weeks of teaching.",
+    "reading": "The March map belongs to the publisher’s party. Johnsson’s 1993 report looks back at the institutional base for earlier seminars. His account names Horn as field director in 1986. The 1989 itinerary comes from the map and dated entries.",
+    "related": "cairo"
+  },
+  "cairo": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "recall"
+    ],
+    "kind": "A separate recollection",
+    "title": "A taxi or a bus at Suez?",
+    "intro": "Horn recorded a bus journey across the canal. A letter in the Review remembered a taxi ride along the gulf.",
+    "reading": "Shea’s question was whether a mountain blocked travel along the shore. He marked the limits of his evidence by describing how far the party could afford to go. The diary documents a crossing with a different purpose. A shared place and guide cannot date the taxi trip.",
+    "related": "seas"
+  },
+  "giants": {
+    "topic": "Publishing",
+    "story": "workroom",
+    "papers": [
+      "placejob",
+      "papyri"
+    ],
+    "kind": "Exact clipping",
+    "title": "Where should Job go?",
+    "intro": "Horn saved one sentence of an editorial on a problem facing every editor of a chronological Bible.",
+    "reading": "The clipping begins with the last word of a printed line. Find it in the third column of page 4. In context the disagreement between two scholars explains why a sequence imposed on biblical books is always an interpretation.",
+    "related": "degree"
+  },
+  "degree": {
+    "topic": "Retirement",
+    "story": "returning",
+    "papers": [
+      "graduates",
+      "merling92"
+    ],
+    "kind": "Commencement",
+    "title": "From candidate to honorary doctor",
+    "intro": "The program looks forward to the conferral. The paper records the result.",
+    "reading": "Start with the title under Horn’s name. The newspaper gives the honorary degrees a paragraph apart from the student count. In both accounts the museum is part of the case for recognizing his career.",
+    "related": "seas"
+  },
+  "seas": {
+    "topic": "Travel",
+    "story": "waypoints",
+    "papers": [
+      "graduates"
+    ],
+    "kind": "Same year, different journeys",
+    "title": "From Michigan to the Strait of Magellan",
+    "intro": "A June ceremony and a September passage around Cape Horn belonged to the same year of travel.",
+    "reading": "The July newspaper is evidence for the trip to Andrews. For the voyage, read the map from the Pacific side toward the Atlantic. Horn’s account dates the turn around the cape to September 30. His year-end summary gives the length of the whole cruise.",
+    "related": "mail"
   }
 };
