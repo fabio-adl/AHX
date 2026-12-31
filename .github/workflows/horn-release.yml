@@ -7,7 +7,7 @@ on:
       timezone: America/Detroit
   push:
     branches: [main]
-    paths: ['.github/workflows/horn-release.yml']
+    paths: ['.github/workflows/horn-release.yml', 'tools/horn_panel.py', 'tools/horn_cloud.py']
 
 permissions: {}
 

@@ -60,6 +60,15 @@ class PanelTests(unittest.TestCase):
         for unsafe in ('![', '@team', '<summary>unexpected', ' | @'):
             self.assertNotIn(unsafe, html)
 
+    def test_readable_story_headings_and_no_partial_approval(self):
+        story = ('Add', 'stories', 'sample', 'New item', None,
+                 dict(title='A story', body=['@A heading', 'First paragraph', '~paper,image']))
+        result = panel('REVIEW', [story], self.link)
+        self.assertIn('<b>A heading</b>', result)
+        self.assertIn('Illustrations · paper,image', result)
+        self.assertLess(result.index('</details>'), result.index(self.link))
+        self.assertNotIn(self.link, panel('REVIEW', [story] * 500, self.link))
+
     def test_required_review(self):
         workflow = (ROOT/'.github/workflows/horn-release.yml').read_text()
         self.assertIn('environment: horn-publication', workflow)

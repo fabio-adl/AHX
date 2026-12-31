@@ -49,7 +49,7 @@ def pending_run(main, edition, read=get_public):
 def esc(value):
     # Escape HTML and Markdown constructs, including image syntax, mentions and table delimiters.
     return re.sub(r'([\[\]@|*_~#!\\])', lambda match: f'&#{ord(match[1])};',
-                  html.escape(str(value), quote=True))
+                  html.escape(str(value), quote=False))
 
 
 def cell(value, table, row=False):
@@ -58,13 +58,23 @@ def cell(value, table, row=False):
     if row and table in POSITIONAL and isinstance(value, list):
         value = dict(zip(POSITIONAL[table], value, strict=True))
     if isinstance(value, dict):
-        return '<br>'.join(f'<strong>{esc(NAMES.get(k, k.capitalize()))}</strong> · {cell(v, table)}'
+        return '<br>'.join(f'{esc(NAMES.get(k, k.capitalize()))} · {cell(v, table)}'
                            for k, v in value.items() if v not in ('', None, []))
     if isinstance(value, list):
-        return '<br><br>'.join(cell(v, table) for v in value)
+        if table == 'stories' and any(p.startswith(('@', '~', '!')) for p in value):
+            def paragraph(p):
+                if p.startswith('@'):
+                    return '<b>' + esc(p[1:]) + '</b>'
+                if p.startswith('~'):
+                    return 'Illustrations · ' + esc(p[1:])
+                if p.startswith('!'):
+                    return 'Existing excerpt · ' + esc(p[1:])
+                return esc(p)
+            return '<br><br>'.join(paragraph(p) for p in value)
+        return ', '.join(cell(v, table) for v in value)
     if isinstance(value, str) and value.startswith('https://'):
         # URLs are already limited to archival and institutional hosts by horn_source.
-        return f'<a href="{html.escape(value, quote=True)}">{esc(value)}</a>'
+        return f'<a href="{html.escape(value, quote=True)}">Open source</a>'
     return esc(value)
 
 
@@ -74,10 +84,12 @@ def card(event):
     if action == 'Add':
         if isinstance(after, dict):
             title = after.get('title', key)
+            fields = {k: v for k, v in after.items() if k != 'title'}
         else:
-            title = after[1] if table == 'hornTimeline' else after[0]
-        return (f'<details><summary>{esc(title)} · <code>{esc(key)}</code></summary>\n\n'
-                f'<p>{cell(after, table, True)}</p>\n\n</details>')
+            fields = dict(zip(POSITIONAL[table], after, strict=True))
+            title = fields.pop('Title' if table == 'hornTimeline' else 'Name')
+        return (f'<details><summary>{esc(title)} · {esc(key)}</summary>'
+                f'<p>{cell(fields, table)}</p></details>')
     row = field == 'row'
     live = LIVE + preview_link(table, key)
     return (f'**{esc(label)}** · {esc(NAMES.get(field, field))} · {esc(action)}'
@@ -104,13 +116,14 @@ def panel(status, events, link):
         decision = (f'**[Review publication on GitHub]({link})** · Opening the link does not publish.\n\n'
                     'In **Review deployments**, select **horn-publication**. Choose '
                     '**Approve and deploy** to publish this entire edition or **Reject** to decline. '
-                    'The decision and any comment are public. Keep private notes here.')
+                    'The decision and any comment are public. Leave private details out of the comment.')
     else:
         decision = ('**No matching approval is waiting.** If the release check is still running, '
                     f'[start a fresh private review]({REVIEW}) when it finishes. Otherwise '
                     f'[prepare an edition]({ACTIONS}/{WORKFLOW}) first. Do not approve a different run.')
-    lines += [decision, 'Check the wording, dates, source credits and permissions. '
-              'Expand each heading to read a proposed entry. The complete offline preview is optional.']
+    lines += ['Check the wording, dates, source credits and permissions. '
+              'Expand a title to read a proposed entry. The editorial decision follows the last item. '
+              'If any content is missing, do not approve.']
     edits = [card(e) for e in events if e[0] != 'Add']
     if edits:
         lines += ['### Changes to existing entries', *edits]
@@ -119,7 +132,12 @@ def panel(status, events, link):
         if items:
             lines += [f'### {title} · {len(items)} new', *items]
     require(all(e[1] in SECTIONS for e in events), 'Unsupported section')
-    lines += ['---', '### Editorial decision', decision]
+    lines += ['---', f'### Editorial decision · {len(events)} changes', decision]
     result = '\n\n'.join(lines)
-    require(len(result.encode()) < 980_000, 'Review too large for a GitHub summary')
+    # The web UI can cut off long summaries well below the upload limit.
+    # A partial panel must never carry a decision link.
+    if len(result.encode()) > 56_000:
+        return '\n\n'.join(lines[:4] + [
+            '**Browser review unavailable for this unusually large edition.** '
+            'The full private report is in the artifact. Do not approve from a partial comparison.'])
     return result
