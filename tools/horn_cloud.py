@@ -20,7 +20,7 @@ BUNDLE = ('records.js', 'baseline.json', 'review.html', 'preview.html')
 
 
 # The private viewer uses these exact templates, application scripts and assets.
-VIEW_TREE = '6b87f5cb4c5497801eab9d78d15337b30f8816c818d5e1ab0334c2454998d731'
+VIEW_TREE = 'e32e39cbe4c98dfabfeb1114b90d38a540f29ac17f6823b2f545681db948ebdb'
 
 
 def preview_link(status, base, review, main, folder, modules):
