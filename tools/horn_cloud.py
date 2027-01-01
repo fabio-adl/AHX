@@ -8,14 +8,43 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlencode
 
 from horn_panel import pending_run, panel_parts, REVIEW
-from horn_source import project, public_data, require
+from horn_source import JS, project, public_data, require
 from horn_sync import ROOT, prepare, preflight
 
 PUBLIC = 'fabio-adl/AHX'
 PRIVATE = 'fabio-adl/AHX-review'
 BUNDLE = ('records.js', 'baseline.json', 'review.html', 'preview.html')
+
+
+# The private viewer uses these exact templates, application scripts and assets.
+VIEW_TREE = '6b87f5cb4c5497801eab9d78d15337b30f8816c818d5e1ab0334c2454998d731'
+
+
+def preview_link(status, base, review, main, folder, modules):
+    """No token, approval ID, draft content or arbitrary destination in a review URL."""
+    if status not in ('REVIEW', 'CURRENT') or not base:
+        return ''
+    require(re.fullmatch(r'https://[a-z0-9-]+[.][a-z0-9-]+[.]chatgpt[.]site', base)
+            and re.fullmatch('[1-9][0-9]{0,19}', review)
+            and re.fullmatch('[0-9a-f]{40}', main), 'Invalid preview configuration')
+    tree = subprocess.check_output(['git', 'ls-tree', 'HEAD', 'assets', 'collections.js',
+                                    'explorer.css', 'explorer.js', 'index.html', 'portable.cjs'], cwd=ROOT)
+    if hashlib.sha256(tree).hexdigest() != VIEW_TREE:
+        return 'The Explorer design has changed. Use the private offline preview until the viewer is refreshed.'
+    proposed = status == 'REVIEW'
+    records = ((folder if proposed else ROOT) / 'records.js').read_bytes()
+    params = dict(rev=main, data=hashlib.sha256(records).hexdigest(), review=review)
+    if proposed:
+        require(1 <= len(modules) <= 23 and modules[0].split('?')[0] == 'data.js'
+                and all(JS.fullmatch(m) and m.split('?')[0] != 'app.js' for m in modules),
+                'Unexpected public data module')
+        params['src'] = ','.join(modules)
+    url = base + '/?' + urlencode(params)
+    return (f'**[Open interactive preview]({url})** · [Start with Horn]({url}#collection/horn)'
+            ' · Sign in with the owner’s ChatGPT account. Use **Back to review** to return here.')
 
 
 def approval_id(folder, main, pages):
@@ -74,7 +103,8 @@ def run():
     if action == 'publish':
         require(re.fullmatch('[a-f0-9]{64}', os.environ['APPROVAL']), 'Missing approval')
     events = []
-    status, folder = prepare(ROOT, project(public_data()), changes=events)
+    modules = []
+    status, folder = prepare(ROOT, project(public_data(modules=modules)), changes=events)
     target = ROOT.parent / 'handoff'
     if action == 'publish':
         package(status, folder, target, main, pages, os.environ['APPROVAL'])
@@ -103,7 +133,11 @@ def run():
     if status == 'REVIEW':
         decision = pending_run(main, approval_id(folder, main, pages))
     parts = panel_parts(status, events, decision)
+    viewer = preview_link(status, os.environ.get('PREVIEW_SITE'), os.environ['GITHUB_RUN_ID'],
+                          main, folder, modules)
     summary = parts[0]
+    if viewer:
+        summary = viewer + '\n\n' + summary
     pages = []
     if len(parts) > 1:
         require(os.environ.get('PANEL_PAGES') == '1', 'Private workflow needs paged summaries')

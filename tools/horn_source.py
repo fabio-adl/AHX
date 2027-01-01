@@ -54,7 +54,7 @@ def fetch(file):
         return data.decode('utf-8')
 
 
-def public_data():
+def public_data(*, modules=None):
     index = Index()
     page = fetch('')
     index.feed(page)
@@ -79,6 +79,8 @@ def public_data():
     check = Index()
     check.feed(fetch(''))
     require(check.files == index.files, 'Exhibition changed while reading. Retry later')
+    if modules is not None:
+        modules.extend(index.files[:-1])
     return json.loads(result)
 
 

@@ -3,9 +3,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from urllib.parse import parse_qs, urlsplit
+import hashlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from horn_cloud import BUNDLE, approval_id, package
+from horn_cloud import BUNDLE, approval_id, package, preview_link
 from horn_source import paragraph
 
 
@@ -50,6 +52,29 @@ class CloudTests(unittest.TestCase):
                              ('travelStops', 'sites89'), ('clippedLine', 'giants'),
                              ('museumPair', 'program')]:
             self.assertIn(link, paragraph('~' + module)[1:].split(','))
+
+    def test_private_link_for_exact_data(self):
+        base = 'https://example.viewer.chatgpt.site'
+        modules = ['data.js?v=2', 'press.js']
+        def make(state='REVIEW', target=base, files=modules):
+            return preview_link(state, target, '54321', self.main, self.work, files)
+        text = make()
+        url = text.split('](')[1].split(')')[0]
+        params = parse_qs(urlsplit(url).query)
+        expected = hashlib.sha256((self.work / 'records.js').read_bytes()).hexdigest()
+        self.assertEqual(params, dict(rev=[self.main], data=[expected], review=['54321'],
+                                      src=[','.join(modules)]))
+        self.assertNotIn(self.code, text)
+        self.assertNotIn('Sample approved', text)
+        self.assertNotIn('src=', make('CURRENT'))
+        self.assertEqual(make('BLOCKED'), '')
+        self.assertEqual(make(target=None), '')
+        for target in ('https://example.org', base + '/path', base + '?query='):
+            with self.assertRaises(ValueError):
+                make(target=target)
+        for files in (['app.js'], ['data.js', 'app.js'], ['data.js', '../other.js']):
+            with self.assertRaises(ValueError):
+                make(files=files)
 
     def test_no_invalid_public_output(self):
         for status in ('BLOCKED', 'CURRENT', 'PENDING'):
