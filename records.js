@@ -5,7 +5,7 @@ const records = {
     "type": "Diary",
     "date": "January 28, 1973",
     "image": "",
-    "credit": "Siegfried H. Horn, My Diary, vol. XV, part 2, p. 280. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 12.",
+    "credit": "Siegfried H. Horn, My Diary, vol. XV, part 2, p. 280. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 12. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "On a Sunday night in Berrien Springs, Horn recorded an unexpected request to lead the seminary. He questioned his gifts as an administrator. One project, however, caught his imagination.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=14",
     "quote": "I cannot see what they see in me. […] I am a scholar and think I could get the doctoral program through."
@@ -15,7 +15,7 @@ const records = {
     "type": "Diary",
     "date": "April 11, 1970",
     "image": "",
-    "credit": "Siegfried H. Horn, My Diary, vol. XIII, p. 42. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 12.",
+    "credit": "Siegfried H. Horn, My Diary, vol. XIII, p. 42. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 12. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "Writing after a faculty discussion, Horn wondered whether church leaders could acknowledge historical errors in the writings of Ellen White. This is his private assessment of their position. The published studies in this collection take up the underlying historical question.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=14",
     "quote": "The trouble is that our leaders have put Ellen White on such a high pedestal as authority on history […]"
@@ -25,7 +25,7 @@ const records = {
     "type": "Diary",
     "date": "1983",
     "image": "",
-    "credit": "Siegfried H. Horn, My Diary, vol. XXV, p. 122. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 16.",
+    "credit": "Siegfried H. Horn, My Diary, vol. XXV, p. 122. Center for Adventist Research. See Geraty, Spectrum, Spring 1999, p. 16. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "Horn looked back over fifteen years and counted his correspondence. These are his own totals. They tell us little about how many letters survive.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=18",
     "quote": "I wrote 9,500 letters and received 14,800."
@@ -35,7 +35,7 @@ const records = {
     "type": "Photograph",
     "date": "1968",
     "image": "writing",
-    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 18.",
+    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 18. AHX reproduction permission pending institutional review.",
     "context": "Horn writes at a table during the first season of the Andrews University expedition in Jordan. What he is writing is difficult to make out. His published reports tell us what he later chose to share with church readers.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf"
   },
@@ -44,7 +44,7 @@ const records = {
     "type": "Photograph",
     "date": "1968",
     "image": "pottery",
-    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 17.",
+    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 17. AHX reproduction permission pending institutional review.",
     "context": "Siegfried Horn, Roger Boraas, Douglas Waterhouse and an unidentified participant examine fragments of pottery. Archaeologists compare the rims, shapes and surfaces of broken vessels to help date the layers where they found them.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf"
   },
@@ -53,7 +53,7 @@ const records = {
     "type": "Photograph",
     "date": "July 15, 1968",
     "image": "dig",
-    "credit": "Institute of Archaeology, Andrews University. HIAP Photo Archive, “Preparatory for Digging,” item 210.",
+    "credit": "Institute of Archaeology, Andrews University. HIAP Photo Archive, “Preparatory for Digging,” item 210. AHX reproduction permission pending institutional review.",
     "context": "Before the first trench came the thistles. The handwritten label beside this photograph records the work of clearing the ground. The names of the people doing it do not appear in the catalogue description.",
     "url": "https://digitalcommons.andrews.edu/hiap-photos/210/"
   },
@@ -62,7 +62,7 @@ const records = {
     "type": "Photograph",
     "date": "1968",
     "image": "site",
-    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 16.",
+    "credit": "Horn Archaeological Museum, reproduced in Spectrum 27, no. 2 (Spring 1999), p. 16. AHX reproduction permission pending institutional review.",
     "context": "Horn shows mosaic fragments to Crown Prince Hassan of Jordan at Heshbon. The excavation depended on relationships well beyond the university in Michigan.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf"
   },
@@ -71,7 +71,7 @@ const records = {
     "type": "Photograph",
     "date": "February 23, 1936",
     "image": "city0",
-    "credit": "Unknown photographer. Wereldmuseum / Tropenmuseum, TMnr 60030933, via Wikimedia Commons. CC BY-SA 3.0.",
+    "credit": "Unknown photographer, February 23, 1936. Collectie Wereldmuseum (v/h Tropenmuseum), part of the National Museum of World Cultures, TMnr 60030933, via Wikimedia Commons. CC BY-SA 3.0. Cropped and toned for display; image adaptations remain under CC BY-SA 3.0.",
     "context": "Kali Besar Zuid in Batavia, now Jakarta, during the years the Horns lived in Java. This photograph provides a street-level view of the colonial city. It does not depict the family.",
     "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_Kali_Besar_Zuid_in_de_Chinese_wijk_van_Batavia_TMnr_60030933.jpg"
   },
@@ -80,7 +80,7 @@ const records = {
     "type": "Diary",
     "date": "August 18, 1990",
     "image": "journal",
-    "credit": "Siegfried H. Horn, My Diary, p. 93. Reproduced in Spectrum, Spring 1999, p. 13.",
+    "credit": "Siegfried H. Horn, My Diary, p. 93. Reproduced in Spectrum, Spring 1999, p. 13. AHX reproduction permission pending institutional review. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "A rocky path, a decision to turn back and a wait on a beach. This small episode records the physical effort of travel. The notes in the right margin give the time and place where Horn wrote.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=15",
     "quote": "I gave up halfway & returned to the beach at the hotel & waited for the others to return."
@@ -90,7 +90,7 @@ const records = {
     "type": "Manuscript",
     "date": "Undated",
     "image": "index",
-    "credit": "Siegfried H. Horn, handwritten index, p. 52. Reproduced in Spectrum 27, no. 2 (Spring 1999), p. 8.",
+    "credit": "Siegfried H. Horn, handwritten index, p. 52. Reproduced in Spectrum 27, no. 2 (Spring 1999), p. 8. AHX reproduction permission pending institutional review. This includes its use as a toned, rotated background texture.",
     "context": "Horn listed his publications year by year, adding page references so he could find the related entries. Look for Amsterdam, abbreviated as A’dam, and the handwritten date 1930.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf"
   },
@@ -173,7 +173,7 @@ const records = {
     "type": "Photograph",
     "date": "Undated",
     "image": "horn",
-    "credit": "Andrews University, Office of Research and Creative Scholarship.",
+    "credit": "Andrews University, Office of Research and Creative Scholarship. AHX reproduction permission pending institutional review.",
     "context": "Horn holds a small figure. The university’s profile recalls how a collection once housed in a single cabinet grew into an archaeological museum.",
     "url": "https://www.andrews.edu/services/research/faculty_research/horn_award/siegfried-horn.html"
   },
@@ -182,7 +182,7 @@ const records = {
     "type": "Diary",
     "date": "April 6, 1962",
     "image": "",
-    "credit": "Siegfried H. Horn, My Diary, vol. IX, p. 146. See Geraty, Spectrum, Spring 1999, p. 17.",
+    "credit": "Siegfried H. Horn, My Diary, vol. IX, p. 146. See Geraty, Spectrum, Spring 1999, p. 17. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "What belongs in a university’s accreditation review? In his account of a setback, Horn listed administrative changes alongside a demand for greater freedom in research. He was reporting what he understood the objections to be.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=19",
     "quote": "[…] research has to have more academic freedom."
@@ -192,7 +192,7 @@ const records = {
     "type": "Diary",
     "date": "March 1975",
     "image": "",
-    "credit": "Siegfried H. Horn, My Diary, vol. XVII, p. 47. See Geraty, Spectrum, Spring 1999, pp. 10–11.",
+    "credit": "Siegfried H. Horn, My Diary, vol. XVII, p. 47. See Geraty, Spectrum, Spring 1999, pp. 10–11. AHX quotation permission or an institutional fair-use basis remains to be documented; Geraty’s reported permission for his 1999 article does not establish permission for AHX.",
     "context": "Students had asked Horn to assign a date to Creation or the Flood. He explained why he could not turn a genealogy into a calendar. His answer helps us see where one Adventist teacher thought the evidence for dating events began.",
     "url": "https://www.andrews.edu/library/car/cardigital/Periodicals/Spectrum/1999_Vol_27/2_Spring_1999.pdf#page=12",
     "quote": "My biblical chronology begins with Abraham."
@@ -211,7 +211,7 @@ const records = {
     "type": "Publication",
     "date": "February 15, 1973",
     "image": "review",
-    "credit": "W. J. Hackett, Review and Herald, February 15, 1973, p. 24.",
+    "credit": "W. J. Hackett, Review and Herald, February 15, 1973, p. 24. AHX reproduction permission pending institutional review.",
     "context": "The report dates the board decision to January 29. It records a two-year appointment and Horn’s hope that a younger colleague would succeed him. Look at the last paragraph and the initials beneath it.",
     "url": "https://documents.adventistarchives.org/Periodicals/RH/RH19730215-V150-07.pdf#page=24",
     "issue": "https://adventistdigitallibrary.org/adl-354953/advent-review-and-sabbath-herald-february-15-1973"
@@ -221,7 +221,7 @@ const records = {
     "type": "Publication",
     "date": "March 6, 1973",
     "image": "lake",
-    "credit": "Lake Union Herald 65, no. 9, p. 16. Clipping from Horn’s collection.",
+    "credit": "Lake Union Herald 65, no. 9, p. 16. Clipping from Horn’s collection. AHX reproduction permission pending institutional review.",
     "context": "The printed issue is dated March 6. The ADL catalog lists March 7. The report gives September as the start of the appointment and describes the teaching and field assignments that would be open to W. G. C. Murdoch.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-347416/lake-union-herald-march-7-1973"
@@ -231,7 +231,7 @@ const records = {
     "type": "Photograph",
     "date": "19th century",
     "image": "byington",
-    "credit": "John Byington, unknown photographer. Via Wikimedia Commons. Digital image credited to the Ellen G. White Estate, Inc.",
+    "credit": "John Byington, unknown photographer. Via Wikimedia Commons. Digital image credited to the Ellen G. White Estate, Inc. Wikimedia Commons identifies this image as public domain in the United States; status elsewhere has not been verified.",
     "context": "A likeness of the first president of the General Conference. What information about the sitter comes from the image itself and what comes from the caption?",
     "url": "https://commons.wikimedia.org/wiki/File:John_Byington.jpg"
   },
@@ -258,7 +258,7 @@ const records = {
     "type": "Photograph",
     "date": "1919",
     "image": "council",
-    "credit": "North American Division Department of Archives, Statistics, and Research. Reproduced in Michael W. Campbell, “Bible Conference of 1919,” Encyclopedia of Seventh-day Adventists.",
+    "credit": "North American Division Department of Archives, Statistics, and Research. Reproduced in Michael W. Campbell, “Bible Conference of 1919,” Encyclopedia of Seventh-day Adventists. AHX reproduction permission pending institutional review.",
     "context": "A formal portrait brings the group together. The records of the meetings show how participants disagreed. Can a photograph tell us who spoke the most?",
     "url": "https://encyclopedia.adventist.org/article?id=88Z2"
   },
@@ -276,7 +276,7 @@ const records = {
     "type": "Publication",
     "date": "October 1888",
     "image": "bulletin",
-    "credit": "Adventist Heritage 10, no. 1 (Spring 1985), p. 4. Reproduced in Michael W. Campbell, Encyclopedia of Seventh-day Adventists.",
+    "credit": "Adventist Heritage 10, no. 1 (Spring 1985), p. 4. Reproduced in Michael W. Campbell, Encyclopedia of Seventh-day Adventists. AHX reproduction permission pending institutional review.",
     "context": "Look for the date and the order of business. These printed reports of the session are a starting point for reconstructing its proceedings.",
     "url": "https://encyclopedia.adventist.org/article?id=B9CB"
   },
@@ -294,7 +294,7 @@ const records = {
     "type": "Photograph",
     "date": "Undated",
     "image": "burgess",
-    "credit": "Lucy Kharkongor, reproduced in Gordon E. Christo, “Burgess, Georgia (Burrus),” Encyclopedia of Seventh-day Adventists.",
+    "credit": "Lucy Kharkongor, reproduced in Gordon E. Christo, “Burgess, Georgia (Burrus),” Encyclopedia of Seventh-day Adventists. AHX reproduction permission pending institutional review.",
     "context": "Georgia arrived in India in 1895. She and Luther married in 1902. Be careful about using this portrait of the couple to illustrate her first journey.",
     "url": "https://encyclopedia.adventist.org/article?id=AHXD"
   },
@@ -312,7 +312,7 @@ const records = {
     "type": "Photograph",
     "date": "c. 1898",
     "image": "nanibala",
-    "credit": "General Conference of Seventh-day Adventists Archives. Reproduced in Gordon E. Christo, Encyclopedia of Seventh-day Adventists.",
+    "credit": "General Conference of Seventh-day Adventists Archives. Reproduced in Gordon E. Christo, Encyclopedia of Seventh-day Adventists. AHX reproduction permission pending institutional review.",
     "context": "A portrait taken early in Nanibala’s life. The surviving photograph shows a girl whose later work took her from India to the United States.",
     "url": "https://encyclopedia.adventist.org/article?id=8AJW"
   },
@@ -330,7 +330,7 @@ const records = {
     "type": "Photograph",
     "date": "Published 1970",
     "image": "radio",
-    "credit": "Central Union Reaper, September 29, 1970. Reproduced in Dan Shultz, Encyclopedia of Seventh-day Adventists.",
+    "credit": "Central Union Reaper, September 29, 1970. Reproduced in Dan Shultz, Encyclopedia of Seventh-day Adventists. AHX reproduction permission pending institutional review.",
     "context": "The facade in Glendale, California, gives a radio program a physical address. Think about the workers and letters that passed through those doors.",
     "url": "https://encyclopedia.adventist.org/article?id=EAC6"
   },
@@ -417,7 +417,7 @@ const records = {
     "type": "Publication",
     "date": "January 1966",
     "image": "mast",
-    "credit": "Andrews University Seminary Studies 4, no. 1, contents, inside cover and pp. 1–28.",
+    "credit": "Andrews University Seminary Studies 4, no. 1, contents, inside cover and pp. 1–28. AHX reproduction permission pending institutional review.",
     "context": "The masthead identifies the editor, associate editors and editorial assistant. Notice Leona G. Running’s name. A reader who looks only at article bylines will miss her editorial work.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-404965/andrews-university-seminary-studies-january-1-1966"
@@ -517,7 +517,7 @@ const records = {
     "type": "Publication",
     "date": "Autumn 1975",
     "image": "third",
-    "credit": "Andrews University Seminary Studies 13, no. 2. Reports on the 1973 season. Opening page by Roger S. Boraas and Siegfried H. Horn, p. 101. James A. Sauer on the Greek ostracon, p. 153, and the eleven-line inscription, p. 163.",
+    "credit": "Andrews University Seminary Studies 13, no. 2. Reports on the 1973 season. Opening page by Roger S. Boraas and Siegfried H. Horn, p. 101. James A. Sauer on the Greek ostracon, p. 153, and the eleven-line inscription, p. 163. AHX reproduction permission pending institutional review.",
     "context": "Look at the allocation of squares to authors. The report on Area B also covers a square in Area D. Separate sections take readers into a burial ground and exploratory trenches.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-404984/andrews-university-seminary-studies-october-1-1975"
@@ -656,7 +656,7 @@ const records = {
     "type": "Publication",
     "date": "April 30, 1963",
     "image": "campus",
-    "credit": "Lake Union Herald, Andrews University report, pp. 22–23. See p. 23, right column.",
+    "credit": "Lake Union Herald, Andrews University report, pp. 22–23. See p. 23, right column. AHX reproduction permission pending institutional review.",
     "context": "In a report to the university constituency, the outlook for graduate study comes down to a prediction. Accreditation of the master’s programs should bring more students to campus. The next sentence explains why the church would want them there. Its work called for people with more advanced training.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-346922/lake-union-herald-april-30-1963"
@@ -666,7 +666,7 @@ const records = {
     "type": "Publication",
     "date": "April 12, 1962",
     "image": "launch",
-    "credit": "T. K. Williams, Review and Herald, pp. 2–3. NASA photograph, p. 3.",
+    "credit": "T. K. Williams, Review and Herald, pp. 2–3. NASA photograph, p. 3. NASA reuse basis is conditional on identifying the original photograph; rights in the complete magazine crop remain unconfirmed.",
     "context": "The photograph shows the Atlas rocket leaving Cape Canaveral on February 20. Williams asks readers to follow the rest of the journey. The astronaut’s return to Earth gives him a way to write about the return of Christ.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354371/review-and-herald-april-12-1962"
@@ -686,7 +686,7 @@ const records = {
     "type": "Publication",
     "date": "October 10, 1968",
     "image": "rocks",
-    "credit": "Robert H. Pierson, Review and Herald, pp. 1–3, 23. Detail from p. 3, right column.",
+    "credit": "Robert H. Pierson, Review and Herald, pp. 1–3, 23. Detail from p. 3, right column. AHX reproduction permission pending institutional review.",
     "context": "After a sixteen-day geology field conference, Pierson described the fossils and rock formations he had seen. On page 3 he conceded that laboratory work had yet to establish an age of 6,000 years for the earth. He explained why he accepted that chronology on faith and counted the times Ellen White had referred to it.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354722/review-and-herald-october-10-1968"
@@ -696,7 +696,7 @@ const records = {
     "type": "Publication",
     "date": "August 15, 1974",
     "image": "conference",
-    "credit": "Gordon M. Hyde, Review and Herald, pp. 4–5. Photograph of conference participants, p. 5.",
+    "credit": "Gordon M. Hyde, Review and Herald, pp. 4–5. Photograph of conference participants, p. 5. AHX reproduction permission pending institutional review.",
     "context": "Hyde reported on three meetings held in May and June at Southern Missionary College, Andrews University and Pacific Union College. On page 5 he describes Dean Horn’s contribution to biblical interpretation through a paper and two slide presentations on archaeology. The photograph shows other participants, including Gerhard Hasel.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-355031/advent-review-and-sabbath-herald-august-15-1974"
@@ -706,7 +706,7 @@ const records = {
     "type": "Publication",
     "date": "June 1, 1976",
     "image": "lastdig",
-    "credit": "Jan Church Hafstrom, Lake Union Herald, pp. 4–5. Photograph, p. 5.",
+    "credit": "Jan Church Hafstrom, Lake Union Herald, pp. 4–5. Photograph, p. 5. AHX reproduction permission pending institutional review.",
     "context": "Read the caption from left to right. Geraty is the director and Horn his senior adviser. The report also gives Horn a second job as object registrar. The man who had started the expedition would still be responsible for recording finds.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-347576/lake-union-herald-june-1-1976"
@@ -756,7 +756,7 @@ const records = {
     "type": "Publication",
     "date": "February 1982",
     "image": "consult",
-    "credit": "J. R. Spangler, Ministry, pp. 26–29. Editorial opening, p. 26.",
+    "credit": "J. R. Spangler, Ministry, pp. 26–29. Editorial opening, p. 26. AHX reproduction permission pending institutional review.",
     "context": "Writing about a separate consultation, the editor of Ministry questioned assumptions behind redaction criticism. He also warned readers against neglecting the tools that knowledge of languages and history gave them. The distinction mattered to pastors deciding how to prepare a sermon.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-375942/ministry-february-1-1982"
@@ -776,7 +776,7 @@ const records = {
     "type": "Publication",
     "date": "December 23, 1993",
     "image": "obituary",
-    "credit": "Adventist Review, p. 6.",
+    "credit": "Adventist Review, p. 6. AHX reproduction permission pending institutional review.",
     "context": "Horn died on November 28. The notice sums up his twenty-five years of teaching at Andrews, his work on the SDA Bible Dictionary and the naming of the university museum in his honor in 1978. Beside the account is a small portrait of Horn.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-356061/adventist-review-december-23-1993"
@@ -806,7 +806,7 @@ const records = {
     "type": "Publication",
     "date": "March 2, 1933",
     "image": "sent",
-    "credit": "Ernst Kotz, Review and Herald, p. 13, center column.",
+    "credit": "Ernst Kotz, Review and Herald, p. 13, center column. AHX reproduction permission pending institutional review.",
     "context": "Find the Central European Division in the middle column. The last entry under August identifies Siegfried Horn with Holland and gives his destination as the Netherlands East Indies. Kotz included both first appointments and people returning from furlough in the report.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-352803/advent-review-and-sabbath-herald-march-2-1933"
@@ -826,7 +826,7 @@ const records = {
     "type": "Publication",
     "date": "February 1939",
     "image": "canoe",
-    "credit": "Far Eastern Division Outlook, p. 3, under Netherlands East Indies Union. Extract from S. Horn’s letter dated November 7.",
+    "credit": "Far Eastern Division Outlook, p. 3, under Netherlands East Indies Union. Extract from S. Horn’s letter dated November 7. AHX reproduction permission pending institutional review.",
     "context": "Writing from Batavia, Horn described a night on rough water. A reef kept larger craft away from Kelagian. He reckoned that about half the island’s thirty residents belonged to the church. A local evangelist visited about once every two months. Horn counted this as his own third visit.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-343782/far-eastern-division-outlook-february-1-1939"
@@ -876,7 +876,7 @@ const records = {
     "type": "Publication",
     "date": "July 1940",
     "image": "train",
-    "credit": "F. A. Mote, Far Eastern Division Outlook, pp. 6–8. Entries for May 10 and 12 on p. 7. See also p. 12.",
+    "credit": "F. A. Mote, Far Eastern Division Outlook, pp. 6–8. Entries for May 10 and 12 on p. 7. See also p. 12. AHX reproduction permission pending institutional review.",
     "context": "Mote heard about the invasion at Pekalongan station at about three in the afternoon on May 10. He was on his way to a meeting in Semarang. Two days later he described church workers having to divide up responsibilities at short notice. A brief item on page 12 names acting officers.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-343799/far-eastern-division-outlook-july-1-1940"
@@ -896,7 +896,7 @@ const records = {
     "type": "Publication",
     "date": "April 22, 1943",
     "image": "tarrnews",
-    "credit": "A. F. Tarr, Review and Herald, pp. 12–13. The camp visit begins at the foot of the left column on p. 13.",
+    "credit": "A. F. Tarr, Review and Herald, pp. 12–13. The camp visit begins at the foot of the left column on p. 13. AHX reproduction permission pending institutional review.",
     "context": "A report on churches and schools pauses for a visit with interned missionaries. Tarr evokes a family reunion, describes the men’s comments about their treatment and recalls praying with them before leaving. His report speaks for a visitor who could continue his journey.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353349/advent-review-and-sabbath-herald-april-22-1943"
@@ -916,7 +916,7 @@ const records = {
     "type": "Publication",
     "date": "February 15, 1944",
     "image": "news",
-    "credit": "Eastern Tidings, “Gleanings,” p. 8, left column.",
+    "credit": "Eastern Tidings, “Gleanings,” p. 8, left column. AHX reproduction permission pending institutional review.",
     "context": "Jeanne’s message bore a date in May 1943. She was well and still living at the mission compound in Batavia. At the time she wrote, she had heard nothing from him. In the few lines the editor printed, Horn moves from his studies and hopes for work to how much he misses her.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-343259/eastern-tidings-february-15-1944"
@@ -936,7 +936,7 @@ const records = {
     "type": "Publication",
     "date": "September 1, 1944",
     "image": "lesson",
-    "credit": "Eastern Tidings, “Gleanings,” p. 4, left column. Letter from S. Horn followed by F. J. J. Dittmar.",
+    "credit": "Eastern Tidings, “Gleanings,” p. 4, left column. Letter from S. Horn followed by F. J. J. Dittmar. AHX reproduction permission pending institutional review.",
     "context": "Two books on the Lachish letters and the texts of Ugarit had arrived in an order from Jerusalem arranged by Niemann. Horn needed research material for his Hebrew and Greek students. Further down he describes finishing a handwritten Bible translation the previous year and learning how difficult a translator’s choices could be.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-343272/eastern-tidings-september-1-1944"
@@ -956,7 +956,7 @@ const records = {
     "type": "Publication",
     "date": "November 8, 1945",
     "image": "paper",
-    "credit": "S. H. N. Horn, Review and Herald, “Of Special Interest,” p. 24. Read from the bottom of the center column to the top right.",
+    "credit": "S. H. N. Horn, Review and Herald, “Of Special Interest,” p. 24. Read from the bottom of the center column to the top right. AHX reproduction permission pending institutional review.",
     "context": "Horn wrote on behalf of ten Adventist missionaries interned in India, nine from the East Indies and one from Iraq. Three months had passed without a single issue. Then several arrived together. He singled out the pleasure of reading about the liberation of colleagues in the Philippines, some of whom the men knew personally.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353482/advent-review-and-sabbath-herald-november-8-1945"
@@ -976,7 +976,7 @@ const records = {
     "type": "Publication",
     "date": "October 17, 1946",
     "image": "arrival",
-    "credit": "W. P. Bradley, Review and Herald, “News and Notes,” p. 16.",
+    "credit": "W. P. Bradley, Review and Herald, “News and Notes,” p. 16. AHX reproduction permission pending institutional review.",
     "context": "Bradley welcomed eleven people who had reached San Francisco on September 18 aboard the General Gordon. He named the men and explained the terms of their temporary admission to the United States. In the second column he returned to the wives still in Japan and Java.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353538/advent-review-and-sabbath-herald-october-17-1946"
@@ -996,7 +996,7 @@ const records = {
     "type": "Publication",
     "date": "November 28, 1946",
     "image": "photo",
-    "credit": "W. K. Ising, Review and Herald, pp. 12–13. Group photograph and caption on p. 12.",
+    "credit": "W. K. Ising, Review and Herald, pp. 12–13. Group photograph and caption on p. 12. AHX reproduction permission pending institutional review.",
     "context": "Find the first face on the left in the back row. The caption identifies him as S. Horn. Ising describes how C. A. Hart and H. T. Terry brought news of release to the men at Dehra Dun. They had just twenty-four hours to get ready.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353544/advent-review-and-sabbath-herald-november-28-1946"
@@ -1006,7 +1006,7 @@ const records = {
     "type": "Publication",
     "date": "December 1946",
     "image": "wives",
-    "credit": "V. T. Armstrong, Far Eastern Division Outlook, p. 1, left column.",
+    "credit": "V. T. Armstrong, Far Eastern Division Outlook, p. 1, left column. AHX reproduction permission pending institutional review.",
     "context": "The opening report names families coming together after the war. In the next paragraph Armstrong names four women still waiting in Java for transportation, among them Mrs. Horn. Jeanne’s journey would take longer than her husband’s.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-343830/far-eastern-division-outlook-december-1-1946"
@@ -1036,7 +1036,7 @@ const records = {
     "type": "Publication",
     "date": "March 25, 1947",
     "image": "summer",
-    "credit": "North Pacific Union Gleaner, p. 8, Walla Walla College column.",
+    "credit": "North Pacific Union Gleaner, p. 8, Walla Walla College column. AHX reproduction permission pending institutional review.",
     "context": "The notice begins in the left column. Follow it into the middle column to find the list of teachers. The college offered Greek at two levels. The notice leaves the assignment of individual teachers to courses open.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-379118/north-pacific-union-gleaner-march-25-1947"
@@ -1056,7 +1056,7 @@ const records = {
     "type": "Publication",
     "date": "December 9, 1948",
     "image": "hinsdale",
-    "credit": "Review and Herald, p. 23, North American Spot News, Lake Union.",
+    "credit": "Review and Herald, p. 23, North American Spot News, Lake Union. AHX reproduction permission pending institutional review.",
     "context": "The weekly gives Jeanne’s nursing position at Hinsdale Sanitarium and Siegfried’s doctoral work at the University of Chicago in the same short item. Its description of both as Dutch by birth needs qualification. Siegfried was born in Wurzen, Germany.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353650/advent-review-and-sabbath-herald-december-9-1948"
@@ -1076,7 +1076,7 @@ const records = {
     "type": "Publication",
     "date": "March 23, 1950",
     "image": "sherds",
-    "credit": "S. H. Horn, Review and Herald, p. 10.",
+    "credit": "S. H. Horn, Review and Herald, p. 10. AHX reproduction permission pending institutional review.",
     "context": "Horn discussed four short Aramaic letters written on broken pottery at Elephantine in Egypt. He asked how early the Sabbath could be documented outside the Bible. The claim of priority in the headline reflects his argument in 1950.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353718/advent-review-and-sabbath-herald-march-23-1950"
@@ -1096,7 +1096,7 @@ const records = {
     "type": "Publication",
     "date": "April 3, 1951",
     "image": "nightshift",
-    "credit": "Lake Union Herald, p. 7, Hinsdale news.",
+    "credit": "Lake Union Herald, p. 7, Hinsdale news. AHX reproduction permission pending institutional review.",
     "context": "The reporter reverses Horn’s initials to H. S., but supplies the exact degree date, March 16, and the next stop, the seminary. Local readers also learned that he had filled in at night at the admitting desk. Horn pasted this item just before his publication list.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-346296/lake-union-herald-april-3-1951"
@@ -1116,7 +1116,7 @@ const records = {
     "type": "Publication",
     "date": "April 17, 1952",
     "image": "proposal",
-    "credit": "V. E. Hendershot, Review and Herald, p. 19, middle column.",
+    "credit": "V. E. Hendershot, Review and Herald, p. 19, middle column. AHX reproduction permission pending institutional review.",
     "context": "A short paragraph describes plans for an extension school in Mexico City from June 9 to July 18. Hendershot names Horn as director. Archaeology appears alongside Bible, evangelism and prophetic studies.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353834/advent-review-and-sabbath-herald-april-17-1952"
@@ -1136,7 +1136,7 @@ const records = {
     "type": "Publication",
     "date": "September 18, 1952",
     "image": "session",
-    "credit": "S. H. Horn, Review and Herald, p. 17.",
+    "credit": "S. H. Horn, Review and Herald, p. 17. AHX reproduction permission pending institutional review.",
     "context": "Horn places the school at Montemorelos, June 8 to July 19. He taught Old Testament backgrounds. Sixty students from fourteen countries attended, with Mexican workers forming the largest group.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353856/advent-review-and-sabbath-herald-september-18-1952"
@@ -1166,7 +1166,7 @@ const records = {
     "type": "Publication",
     "date": "April 29, 1954",
     "image": "amarna",
-    "credit": "Siegfried H. Horn, Review and Herald, beginning on p. 4. Photograph on p. 5.",
+    "credit": "Siegfried H. Horn, Review and Herald, beginning on p. 4. Photograph on p. 5. AHX reproduction permission pending institutional review.",
     "context": "A photograph shows Horn approaching the site on a donkey. The article turns from travel to the correspondence of ancient rulers, preserved on clay tablets. The caption locates the distant tombs in the cliffs.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353940/advent-review-and-sabbath-herald-april-29-1954"
@@ -1186,7 +1186,7 @@ const records = {
     "type": "Publication",
     "date": "April 15, 1954",
     "image": "kinglist",
-    "credit": "Siegfried H. Horn, Review and Herald, p. 32.",
+    "credit": "Siegfried H. Horn, Review and Herald, p. 32. AHX reproduction permission pending institutional review.",
     "context": "Horn reports that the tablet had been purchased in Mosul before the First World War. A student made it available to the seminary on permanent loan. Where one list was broken, a parallel text from Khorsabad could help supply the missing names.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-353938/advent-review-and-sabbath-herald-april-15-1954"
@@ -1276,7 +1276,7 @@ const records = {
     "type": "Publication",
     "date": "November 23, 1961",
     "image": "temple",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 12–13, 19–20.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 12–13, 19–20. AHX reproduction permission pending institutional review.",
     "context": "The photograph on page 12 places the temple foundations in the foreground with the village beyond. On page 20 Horn distinguishes the expedition’s campaigns in 1956, 1957 and 1960. He participated in the third of these.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354351/review-and-herald-november-23-1961"
@@ -1296,7 +1296,7 @@ const records = {
     "type": "Publication",
     "date": "November 9, 1961",
     "image": "tents",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 1, 4–5.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 1, 4–5. AHX reproduction permission pending institutional review.",
     "context": "The cover shows expedition tents near the school at Balatah. On page 5 Horn remembers the bell at 4:30 a.m., work on the mound at five and breakfast at 8:30. A balky generator sometimes left the staff drawing by the light of gasoline lamps or flashlights.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354349/review-and-herald-november-9-1961"
@@ -1326,7 +1326,7 @@ const records = {
     "type": "Publication",
     "date": "August 22, 1961",
     "image": "ministers",
-    "credit": "W. G. C. Murdoch, Lake Union Herald, p. 11.",
+    "credit": "W. G. C. Murdoch, Lake Union Herald, p. 11. AHX reproduction permission pending institutional review.",
     "context": "The dean lists two locations. In addition to the program at Berrien Springs, ministers could take Horn’s Archaeology and the Bible at Hinsdale on Mondays, beginning October 2. The class carried two hours of credit.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-346837/lake-union-herald-august-22-1961"
@@ -1346,7 +1346,7 @@ const records = {
     "type": "Publication",
     "date": "May 16, 1963",
     "image": "spade",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 1, 8–9. Editorial notice on p. 32.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 1, 8–9. Editorial notice on p. 32. AHX reproduction permission pending institutional review.",
     "context": "The illustrated cover gives the scale of the expedition. A staff of 38 from four countries worked with 190 laborers. The editors announced a pair of articles on the dig. The account of the tablet appears in the second installment.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-364409/review-and-herald-may-16-1963"
@@ -1426,7 +1426,7 @@ const records = {
     "type": "Publication",
     "date": "April 8, 1965",
     "image": "metal",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 2–3, 9. Photograph and caption on p. 2.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 2–3, 9. Photograph and caption on p. 2. AHX reproduction permission pending institutional review.",
     "context": "The photograph fills the right margin. Its caption identifies a copper figure of Baal. In the text on page 3 Horn calls it bronze and associates Resheph with Baal. The two descriptions appear in the same issue.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354533/review-and-herald-april-8-1965"
@@ -1446,7 +1446,7 @@ const records = {
     "type": "Publication",
     "date": "March 18, 1965",
     "image": "announcement",
-    "credit": "Review and Herald, p. 32, News of Note.",
+    "credit": "Review and Herald, p. 32, News of Note. AHX reproduction permission pending institutional review.",
     "context": "The notice promises six articles beginning April 1. The description of Horn’s experience gives a reader a way to distinguish his third season from the longer history of the expedition.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354530/review-and-herald-march-18-1965"
@@ -1486,7 +1486,7 @@ const records = {
     "type": "Publication",
     "date": "April 18, 1967",
     "image": "license",
-    "credit": "Lake Union Herald, p. 16, Andrews University news.",
+    "credit": "Lake Union Herald, p. 16, Andrews University news. AHX reproduction permission pending institutional review.",
     "context": "Andrews announced a season at Heshbon from June 5 to July 28. The item tells readers how the university expected to share finds with Jordan. These were arrangements made before the war.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-347121/lake-union-herald-april-18-1967"
@@ -1506,7 +1506,7 @@ const records = {
     "type": "Publication",
     "date": "August 3, 1967",
     "image": "turnback",
-    "credit": "Eldyn Karr, Review and Herald, pp. 19–20. Detail on p. 20.",
+    "credit": "Eldyn Karr, Review and Herald, pp. 19–20. Detail on p. 20. AHX reproduction permission pending institutional review.",
     "context": "Karr dates the decision to postpone the dig to June 2. Evacuations had already begun. On June 5, the proposed first day in the field, Horn was trying to leave Jerusalem.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354660/review-and-herald-august-3-1967"
@@ -1526,7 +1526,7 @@ const records = {
     "type": "Publication",
     "date": "January 30, 1969",
     "image": "initial",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 4–6. Inscription on p. 6.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 4–6. Inscription on p. 6. AHX reproduction permission pending institutional review.",
     "context": "Horn describes five incomplete lines in ink. He thought the text might preserve a list of names. The date he gives for the discovery matches the date in his diary. A later report revisited the proposed reading.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354738/review-and-herald-january-30-1969"
@@ -1546,7 +1546,7 @@ const records = {
     "type": "Publication",
     "date": "January 16, 1969",
     "image": "organization",
-    "credit": "Siegfried H. Horn, Review and Herald, beginning on pp. 6–7.",
+    "credit": "Siegfried H. Horn, Review and Herald, beginning on pp. 6–7. AHX reproduction permission pending institutional review.",
     "context": "The diagram above the title introduces a division of labor. Organizing the expedition included buying equipment, arranging a school for camp, negotiating permits, drawing plans and assigning a supervisor to each area.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354736/review-and-herald-january-16-1969"
@@ -1576,7 +1576,7 @@ const records = {
     "type": "Publication",
     "date": "January 27, 1970",
     "image": "gift",
-    "credit": "Lake Union Herald, printed p. 16, Andrews University news. Photograph by Hewlett.",
+    "credit": "Lake Union Herald, printed p. 16, Andrews University news. Photograph by Hewlett. AHX reproduction permission pending institutional review.",
     "context": "In the center Horn holds a gilded wooden figure of Isis with Horus. The paper identifies it as a donation that had arrived shortly before the opening. The museum received both excavated material and gifts.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-347261/lake-union-herald-january-27-1970"
@@ -1616,7 +1616,7 @@ const records = {
     "type": "Publication",
     "date": "February 25, 1971",
     "image": "summer71",
-    "credit": "Review and Herald, p. 21, Andrews University news.",
+    "credit": "Review and Herald, p. 21, Andrews University news. AHX reproduction permission pending institutional review.",
     "context": "The notice distinguishes two jobs. Horn had been in Amman since December as director of a research center. His summer assignment was to direct the Andrews excavation after the cancellation of the 1970 season.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354850/review-and-herald-february-25-1971"
@@ -1646,7 +1646,7 @@ const records = {
     "type": "Publication",
     "date": "January 27, 1972",
     "image": "railway",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 8–9. Photograph of the tomb entrance on p. 9.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 8–9. Photograph of the tomb entrance on p. 9. AHX reproduction permission pending institutional review.",
     "context": "The horizontal scale in the photograph is a meter stick. On page 8 Horn explains how the round stone moved between two walls. He gives its dimensions in rounded English units, four feet across and one foot thick.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354898/advent-review-and-sabbath-herald-january-27-1972"
@@ -1676,7 +1676,7 @@ const records = {
     "type": "Publication",
     "date": "January 20, 1972",
     "image": "results",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 9–11. Contour map by B. de Vries on p. 9.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 9–11. Contour map by B. de Vries on p. 9. AHX reproduction permission pending institutional review.",
     "context": "The dark patches on the map show the excavated areas. On page 11 Horn weighs two possibilities for the earlier settlement. It might be on ground the expedition had yet to touch, or at another site. He left the question open.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354897/advent-review-and-sabbath-herald-january-20-1972"
@@ -1696,7 +1696,7 @@ const records = {
     "type": "Publication",
     "date": "January 6, 1972",
     "image": "team",
-    "credit": "Siegfried H. Horn, Review and Herald, pp. 6–7. Staff portrait on p. 7.",
+    "credit": "Siegfried H. Horn, Review and Herald, pp. 6–7. Staff portrait on p. 7. AHX reproduction permission pending institutional review.",
     "context": "The 52 staff members included seven archaeology students from the University of Jordan whom Horn had taught. About 120 workers came from Hesban and nearby villages. The foreman, Mohammad Murshed, also cleaned coins for the expedition.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-354895/advent-review-and-sabbath-herald-january-6-1972"
@@ -1736,7 +1736,7 @@ const records = {
     "type": "Photograph",
     "date": "January 27, 1972",
     "image": "surveyor",
-    "credit": "Review and Herald, January 27, 1972, p. 3, This Week.",
+    "credit": "Review and Herald, January 27, 1972, p. 3, This Week. AHX reproduction permission pending institutional review.",
     "context": "A photograph printed on the editorial page introduces the last article of the series. The editors report that the team had returned home and was already considering another season.",
     "url": "https://adventistdigitallibrary.org/adl-354898/advent-review-and-sabbath-herald-january-27-1972"
   },
@@ -1755,7 +1755,7 @@ const records = {
     "type": "Publication",
     "date": "Spring 1975",
     "image": "greek",
-    "credit": "Bastiaan Van Elderen, Andrews University Seminary Studies 13, no. 1, pp. 21–22. Plate II, IX. Photograph by Eugenia L. Nitowski.",
+    "credit": "Bastiaan Van Elderen, Andrews University Seminary Studies 13, no. 1, pp. 21–22. Plate II, IX. Photograph by Eugenia L. Nitowski. AHX reproduction permission pending institutional review.",
     "context": "Object 1668 measured 59 by 55 millimeters. Van Elderen recognized traces of about 35 Greek letters, few of them in line. He could find no readable words. The Roman numeral IX on the plate identifies the ninth inscribed sherd in the published series.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-404983/andrews-university-seminary-studies-april-1-1975"
@@ -1795,7 +1795,7 @@ const records = {
     "type": "Publication",
     "date": "March 14, 1974",
     "image": "successor",
-    "credit": "Review and Herald, pp. 19–20, Two Technical Degrees Approved by Andrews Board.",
+    "credit": "Review and Herald, pp. 19–20, Two Technical Degrees Approved by Andrews Board. AHX reproduction permission pending institutional review.",
     "context": "At the top of the middle column the board names Kenneth Strand editor. Continue onto page 20 to find Horn listed as dean and appointed museum curator. A report from 1970 already calls him curator, so this announcement cannot date his first museum work.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-355009/advent-review-and-sabbath-herald-march-14-1974"
@@ -1845,7 +1845,7 @@ const records = {
     "type": "Publication",
     "date": "Spring 1978",
     "image": "fifth",
-    "credit": "Andrews University Seminary Studies 16, no. 1. Roger S. Boraas and Lawrence T. Geraty, p. 8. Larry G. Herr, Area D, p. 115.",
+    "credit": "Andrews University Seminary Studies 16, no. 1. Roger S. Boraas and Lawrence T. Geraty, p. 8. Larry G. Herr, Area D, p. 115. AHX reproduction permission pending institutional review.",
     "context": "The report published two years later identifies Horn as object registrar, assisted by Abraham Terian. On page 115 Herr describes the black three-spouted lamp exposed by erosion in the fill of square D.3. The report supplies a context for the drawing.",
     "url": "",
     "issue": "https://adventistdigitallibrary.org/adl-404989/andrews-university-seminary-studies-april-1-1978"
@@ -1855,7 +1855,7 @@ const records = {
     "type": "Photograph",
     "date": "June 1, 1976",
     "image": "planning",
-    "credit": "Jan Church Hafstrom, Lake Union Herald, p. 5.",
+    "credit": "Jan Church Hafstrom, Lake Union Herald, p. 5. AHX reproduction permission pending institutional review.",
     "context": "The caption puts Geraty on the left and Horn on the right. In the article Geraty describes his predecessor’s new assignment as adviser and registrar.",
     "url": "https://adventistdigitallibrary.org/adl-347576/lake-union-herald-june-1-1976"
   },
